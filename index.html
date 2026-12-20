@@ -152,6 +152,10 @@ ul.an li{margin:4px 0}
 .foodres{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px}
 .foodres .it{padding:8px 10px}
 .empty{padding:20px;text-align:center;color:var(--mute)}
+.pic{flex:none;position:relative;padding:0;border:1px solid var(--line);background:var(--card2);border-radius:10px;overflow:hidden;width:72px;height:54px}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .pn{position:absolute;inset-inline-start:3px;top:3px;background:#000a;color:#fff;font-weight:800;font-size:11px;border-radius:6px;padding:0 5px;line-height:17px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pics img{width:100%;border-radius:12px;display:block}
 .authbox{max-width:440px;margin:18px auto 0}
 .hbtn.dot{box-shadow:0 0 0 3px var(--hi)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -339,8 +343,10 @@ Object.assign(T.ar, {theme:'ألوان التطبيق', skin_steel:'رمادي +
  mpImport:'ضيف نظام من كوتش تاني', mpImportNote:'الصق نص النظام، أو ارفع صورة أو سكرين شوت ليه. الذكاء الاصطناعي هيحافظ على أكل وكميات الكوتش ويضيف القيم الغذائية.', mpPaste:'الصق النظام هنا', mpPhoto:'ارفع صورة', mpMake:'اعمل النظام', mpImp:'ضيف النظام', mpBusy:'بجهز النظام…', mpLog:'سجّل الوجبة دي', mpFrom:'من الكوتش بتاعك', mpByAi:'معمول بـ Shebo AI',
  mpNone:'لسه مفيش نظام أكل. اعمل واحد بالذكاء الاصطناعي أو ضيف نظام الكوتش بتاعك من تحت.', mpDel:'شيل النظام', mpLogged:'اتضاف للنهارده', exPerDay:'{0} تمارين'});
 
-Object.assign(T.en, {noPlanT:'No plan yet', noPlanP:'Add your training plan: pick your split, days per week and level, and Shebo builds it for you.', noPlanBtn:'Add my plan', mpReplaced:'Logged. This meal\'s earlier choice was replaced.', signIn:'Sign in', signUp:'Create account', authName:'Your name', email:'Email', password:'Password', pwHint:'At least 8 characters', forgot:'Forgot password?', authBad:'Wrong email or password.', authEmail:'Type your email first, then tap Forgot password.', resetSent:'We sent you an email with a link to set a new password.', checkEmail:'Account created. Open the email we sent you to confirm it, then sign in.', newPw:'New password', savePw:'Save password', authIntro:'Sign in to your Shebo account. New here? Create an account and the admin will approve it.', pendingT:'Waiting for approval', pendingP:'Your account {0} was created. The admin needs to approve it before you can use Shebo Workout. Check again later.', checkAgain:'Check again', signOut:'Sign out', signedAs:'Signed in as {0}', users:'Users', usersWaiting:'{0} waiting', approve:'Approve', block:'Remove access', approved:'Approved', waiting:'Waiting', adminTag:'Admin', you:'You', pendingN:'{0} new account(s) waiting for your approval (Settings > Users).', sbMode:'Saved to your Shebo account.', aiLimit:'You reached today\'s AI limit. Try again tomorrow.', aiRefused:'The coach could not answer that one. Try asking another way.', loading2:'Loading…'});
-Object.assign(T.ar, {noPlanT:'لسه مفيش برنامج', noPlanP:'ضيف برنامج التمرين بتاعك: اختار التقسيمة وعدد الأيام والمستوى، وشيبو هيعملهولك.', noPlanBtn:'ضيف برنامجي', mpReplaced:'اتسجل. الاختيار اللي قبله للوجبة دي اتشال.', signIn:'تسجيل الدخول', signUp:'حساب جديد', authName:'اسمك', email:'الإيميل', password:'كلمة السر', pwHint:'8 حروف على الأقل', forgot:'نسيت كلمة السر؟', authBad:'الإيميل أو كلمة السر غلط.', authEmail:'اكتب الإيميل الأول وبعدين دوس نسيت كلمة السر.', resetSent:'بعتنالك إيميل فيه لينك تعمل بيه كلمة سر جديدة.', checkEmail:'الحساب اتعمل. افتح الإيميل اللي بعتناه وأكّد الحساب، وبعدين سجّل دخول.', newPw:'كلمة السر الجديدة', savePw:'احفظ كلمة السر', authIntro:'سجّل دخول بحساب شيبو بتاعك. جديد؟ اعمل حساب والأدمن هيوافق عليه.', pendingT:'مستني الموافقة', pendingP:'حسابك {0} اتعمل. الأدمن لازم يوافق عليه قبل ما تستخدم Shebo Workout. جرّب تاني بعدين.', checkAgain:'جرّب تاني', signOut:'تسجيل خروج', signedAs:'داخل باسم {0}', users:'المستخدمين', usersWaiting:'{0} مستنيين', approve:'وافق', block:'اقفل الدخول', approved:'متوافق عليه', waiting:'مستني', adminTag:'أدمن', you:'إنت', pendingN:'فيه {0} حساب جديد مستني موافقتك (الإعدادات > المستخدمين).', sbMode:'محفوظ على حساب شيبو بتاعك.', aiLimit:'وصلت لحد الذكاء الاصطناعي النهارده. جرّب بكرة.', aiRefused:'المدرب مقدرش يرد على ده. جرّب تسأل بطريقة تانية.', loading2:'بيحمّل…'});
+Object.assign(T.en, {mpByMe:'Your own plan', photo:'Photo', picNote:'Start and end position.', prefsT:'Injuries and focus muscles', prefsNone:'Nothing added yet.', modPlan:'Modify', pause:'Pause', resume:'Resume', stop:'Stop', paused:'Paused', stopT:'Stop this workout?', stopP:'You can save the sets you finished, or throw this workout away.', stopSave:'Save what I did and finish', stopDiscard:'Discard this workout', keepGoing:'Keep training', mpCreateT:'Create your meal plan', mpCreateP:'Build it meal by meal: pick foods from the list or add your own with their calories. If a meal has choices, add options. The day total counts only the option you choose.', mpCreate:'Create meal plan', mpEdit:'Edit meal plan', mpDone:'Done', mpTitleL:'Plan name', mealName:'Meal name', mealTime:'Time', optName:'Option name', addFood:'+ Add food', addOpt:'+ Add option', delOpt:'Remove option', delMeal:'Remove meal', addMeal:'+ Add meal', customFood:'Your own food', foodName:'Food name', qty:'Amount', mpNoItems:'No foods yet.', mpAiNeed:'Reading a coach\'s plan from a photo or text needs the AI coach, which is off. Create the plan here instead.', mealN:'Meal {0}', myPlan:'My meal plan', addIt:'Add', searchFood2:'Search foods',
+ noPlanT:'No plan yet', noPlanP:'Add your training plan: pick your split, days per week and level, and Shebo builds it for you.', noPlanBtn:'Add my plan', mpReplaced:'Logged. This meal\'s earlier choice was replaced.', signIn:'Sign in', signUp:'Create account', authName:'Your name', email:'Email', password:'Password', pwHint:'At least 8 characters', forgot:'Forgot password?', authBad:'Wrong email or password.', authEmail:'Type your email first, then tap Forgot password.', resetSent:'We sent you an email with a link to set a new password.', checkEmail:'Account created. Open the email we sent you to confirm it, then sign in.', newPw:'New password', savePw:'Save password', authIntro:'Sign in to your Shebo account. New here? Create an account and the admin will approve it.', pendingT:'Waiting for approval', pendingP:'Your account {0} was created. The admin needs to approve it before you can use Shebo Workout. Check again later.', checkAgain:'Check again', signOut:'Sign out', signedAs:'Signed in as {0}', users:'Users', usersWaiting:'{0} waiting', approve:'Approve', block:'Remove access', approved:'Approved', waiting:'Waiting', adminTag:'Admin', you:'You', pendingN:'{0} new account(s) waiting for your approval (Settings > Users).', sbMode:'Saved to your Shebo account.', aiLimit:'You reached today\'s AI limit. Try again tomorrow.', aiRefused:'The coach could not answer that one. Try asking another way.', loading2:'Loading…'});
+Object.assign(T.ar, {mpByMe:'نظامك الخاص', photo:'صورة', picNote:'وضع البداية والنهاية.', prefsT:'الإصابات والعضلات اللي محتاجة تركيز', prefsNone:'لسه مفيش حاجة متضافة.', modPlan:'تعديل', pause:'إيقاف مؤقت', resume:'كمّل', stop:'إنهاء', paused:'متوقف مؤقتًا', stopT:'تنهي التمرين ده؟', stopP:'ممكن تحفظ المجموعات اللي خلصتها، أو تلغي التمرين ده.', stopSave:'احفظ اللي عملته وأنهي', stopDiscard:'إلغاء التمرين', keepGoing:'كمّل تمرين', mpCreateT:'اعمل نظامك الغذائي', mpCreateP:'اعمله وجبة وجبة: اختار الأكل من القائمة أو ضيف أكلك بسعراته. لو الوجبة فيها اختيارات، ضيف اختيارات. إجمالي اليوم بيحسب الاختيار اللي تختاره بس.', mpCreate:'اعمل النظام', mpEdit:'عدّل النظام', mpDone:'تم', mpTitleL:'اسم النظام', mealName:'اسم الوجبة', mealTime:'المعاد', optName:'اسم الاختيار', addFood:'+ ضيف أكل', addOpt:'+ ضيف اختيار', delOpt:'شيل الاختيار', delMeal:'شيل الوجبة', addMeal:'+ ضيف وجبة', customFood:'أكل من عندك', foodName:'اسم الأكل', qty:'الكمية', mpNoItems:'لسه مفيش أكل.', mpAiNeed:'قراءة نظام المدرب من صورة أو نص محتاجة المدرب الذكي، وهو مقفول. اعمل النظام هنا بدل كده.', mealN:'وجبة {0}', myPlan:'نظامي الغذائي', addIt:'ضيف', searchFood2:'دوّر على أكل',
+ noPlanT:'لسه مفيش برنامج', noPlanP:'ضيف برنامج التمرين بتاعك: اختار التقسيمة وعدد الأيام والمستوى، وشيبو هيعملهولك.', noPlanBtn:'ضيف برنامجي', mpReplaced:'اتسجل. الاختيار اللي قبله للوجبة دي اتشال.', signIn:'تسجيل الدخول', signUp:'حساب جديد', authName:'اسمك', email:'الإيميل', password:'كلمة السر', pwHint:'8 حروف على الأقل', forgot:'نسيت كلمة السر؟', authBad:'الإيميل أو كلمة السر غلط.', authEmail:'اكتب الإيميل الأول وبعدين دوس نسيت كلمة السر.', resetSent:'بعتنالك إيميل فيه لينك تعمل بيه كلمة سر جديدة.', checkEmail:'الحساب اتعمل. افتح الإيميل اللي بعتناه وأكّد الحساب، وبعدين سجّل دخول.', newPw:'كلمة السر الجديدة', savePw:'احفظ كلمة السر', authIntro:'سجّل دخول بحساب شيبو بتاعك. جديد؟ اعمل حساب والأدمن هيوافق عليه.', pendingT:'مستني الموافقة', pendingP:'حسابك {0} اتعمل. الأدمن لازم يوافق عليه قبل ما تستخدم Shebo Workout. جرّب تاني بعدين.', checkAgain:'جرّب تاني', signOut:'تسجيل خروج', signedAs:'داخل باسم {0}', users:'المستخدمين', usersWaiting:'{0} مستنيين', approve:'وافق', block:'اقفل الدخول', approved:'متوافق عليه', waiting:'مستني', adminTag:'أدمن', you:'إنت', pendingN:'فيه {0} حساب جديد مستني موافقتك (الإعدادات > المستخدمين).', sbMode:'محفوظ على حساب شيبو بتاعك.', aiLimit:'وصلت لحد الذكاء الاصطناعي النهارده. جرّب بكرة.', aiRefused:'المدرب مقدرش يرد على ده. جرّب تسأل بطريقة تانية.', loading2:'بيحمّل…'});
 Object.assign(T.en, {video:'Video', altsTitle:'Alternatives · tap Use to switch', focusTag:'Focus', planNote:'Each exercise shows its 3 alternatives with videos. Tap Use to switch; your choice is kept for next time.',
  injTitle:'Injuries or pain', injNote:'Describe any injury or pain. The AI coach checks every exercise and swaps or removes the risky ones.', injPh:'e.g. lower back pain, right shoulder impingement, knee surgery last year',
  focusTitle:'Muscles to focus on', focusNote:'Pick the body parts that need more work. The plan adds extra exercises for them.', applyPrefs:'Update my plan', injChecking:'AI is checking your plan…', injAi:'AI coach notes for your injury', planUpdated:'Plan updated', logo:'App logo',
@@ -359,6 +365,7 @@ const CFG = window.SHEBO_CFG || null;
 const SB = !IN_ART && CFG?.url && CFG?.key && window.supabase?.createClient ? window.supabase.createClient(CFG.url, CFG.key) : null;
 const ACC = {user:null, prof:null, view:'in', msg:'', recovery:/type=recovery/.test(location.hash)};
 const S = {lang:'en', skin:'steel', logo:'F', meal:null, tab:'train', mode:'local', loading:true, profile:null, plan:null, workouts:[], inbody:[], food:{}, coach:[], active:null, draft:null, pickDay:null, progEx:null, foodDate:null, foodQ:'', ibForm:false, ibAi:'', ai:null, aiImg:false, busy:false, gate:null};
+const A = {}; // button actions (data-a)
 const t = (k, ...a) => (T[S.lang][k] ?? T.en[k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i]);
 const L = pair => S.lang === 'ar' ? pair[1] : pair[0];
 const ANY = id => EX[id] || XT[id];
@@ -638,7 +645,7 @@ function dayExtras(day) {
 function xBlock(kind, items, act) {
  return `<div class="card"><h3>${t(kind === 'warm' ? 'warmup' : 'cooldown')}</h3>${items.map((x, i) => {
   const done = act && act[kind + ':' + i];
-  return `<div class="ex"><div class="n">${act ? `<button class="tick" style="width:32px;height:32px;border-radius:9px;${done ? 'background:var(--ok);color:#fff;border-color:var(--ok)' : ''}" data-a="xTick" data-v="${kind}:${i}" aria-pressed="${!!done}" aria-label="Done">${svgI('check', 16)}</button>` : svgI(XT[x.id].ty === 'cardio' ? 'progress' : 'body', 18)}</div><div class="t"><b>${esc(exName(x.id))}</b><span class="small mute">${esc(x.d)}</span></div>${videoBtn(x.id)}</div>`;
+  return `<div class="ex"><div class="n">${act ? `<button class="tick" style="width:32px;height:32px;border-radius:9px;${done ? 'background:var(--ok);color:#fff;border-color:var(--ok)' : ''}" data-a="xTick" data-v="${kind}:${i}" aria-pressed="${!!done}" aria-label="Done">${svgI('check', 16)}</button>` : svgI(XT[x.id].ty === 'cardio' ? 'progress' : 'body', 18)}</div>${exPic(x.id)}<div class="t"><b>${esc(exName(x.id))}</b><span class="small mute">${esc(x.d)}</span></div>${videoBtn(x.id)}</div>`;
  }).join('')}</div>`;
 }
 const xLine = day => { const x = dayExtras(day); return x ? `<p class="small mute" style="margin:8px 0 0">${t('warmup')}: ${esc(exName(x.warm[0].id))} ${esc(x.warm[0].d)} + ${x.warm.length - 1} · ${t('cooldown')}: ${esc(exName(x.cool[0].id))} ${esc(x.cool[0].d)} + ${t('stretches')} ${x.cool.length - 1}</p>` : ''; };
@@ -673,6 +680,12 @@ function vTrain() {
  <h2>${t('recent')}</h2>
  ${S.workouts.length ? `<div class="card list">${S.workouts.slice(0, 3).map(wRow).join('')}</div>` : `<div class="card empty">${t('noWorkouts')}</div>`}`;
 }
+const HAS_IMG = !IN_ART;
+function exPic(id, n) {
+ if (!HAS_IMG) return n != null ? `<div class="n">${n}</div>` : '';
+ return `<button class="pic" data-a="pic" data-v="${id}" aria-label="${t('photo')}: ${esc(exName(id))}"><img src="img/${id}-0.jpg" alt="" loading="lazy" width="72" height="54">${n != null ? `<span class="pn">${n}</span>` : ''}</button>`;
+}
+A.pic = b => { const id = b.dataset.v; openSheet(`<div class="row between"><h3>${esc(exName(id))}</h3><button class="btn sm ghost" data-a="closeSheet" aria-label="Close">✕</button></div><div class="pics"><img src="img/${id}-0.jpg" alt="${esc(exName(id))} 1"><img src="img/${id}-1.jpg" alt="${esc(exName(id))} 2"></div><p class="small mute">${t('picNote')}</p>`); };
 function videoBtn(exId) {
  const v = VID[exId];
  const url = v ? `https://www.youtube.com/shorts/${v}` : `https://www.youtube.com/results?search_query=${encodeURIComponent(ANY(exId).en + ' exercise form #shorts')}`;
@@ -682,10 +695,15 @@ function videoBtn(exId) {
 function exTags(exId) { const e = EX[exId]; return `<span class="chip">${esc(L(MUS[P[e.p].m]))}</span> <span class="chip">${esc(L(EQ[e.eq]))}</span>`; }
 function exRow(s, i, pl) {
  const ex = slotEx(s), sc = scheme(s.p, pl.level, pl.goal), l = lastFor(ex), sg = suggest(ex, sc);
- return `<div class="ex"><div class="n">${i + 1}</div><div class="t"><b>${esc(exName(ex))}</b>${s.f ? ` <span class="chip acc">${t('focusTag')}</span>` : ''}
+ return `<div class="ex">${exPic(ex, i + 1)}<div class="t"><b>${esc(exName(ex))}</b>${s.f ? ` <span class="chip acc">${t('focusTag')}</span>` : ''}
   <span class="small mute">${sc.sets} ${t('sets')} × ${sc.lo}-${sc.hi}${sc.time ? ' ' + t('secs') : ''} · ${t('restS', sc.rest)}</span>
   ${l ? `<div class="hint">${t('last')}: ${esc(lastTxt(l))}${sg ? ` · <b>${t('tryKg', sg)}</b>` : ''}</div>` : ''}</div>
   ${videoBtn(ex)}</div>${altStrip(s.p, s.v, `data-d="${pl.dayList.indexOf(pl.dayList.find(d => d.slots.includes(s)))}" data-s="${i}"`)}`;
+}
+function planRow(s, i, pl) {
+ const ex = slotEx(s), sc = scheme(s.p, pl.level, pl.goal);
+ return `<div class="ex">${exPic(ex, i + 1)}<div class="t"><b>${esc(exName(ex))}</b>${s.f ? ` <span class="chip acc">${t('focusTag')}</span>` : ''}
+  <span class="small mute">${sc.sets} ${t('sets')} × ${sc.lo}-${sc.hi}${sc.time ? ' ' + t('secs') : ''} · ${t('restS', sc.rest)}</span></div></div>`;
 }
 function altStrip(p, cur, ctx) {
  return `<div class="altlbl">${t('altsTitle')}</div><div class="alts">${P[p].x.map(([id], v) => `<div class="vc ${v === cur ? 'cur' : ''}"><div><span class="chip">${esc(L(EQ[EX[id].eq]))}</span>${v === cur ? ` <span class="chip acc">✓ ${t('current')}</span>` : ''}</div><b>${esc(exName(id))}</b><div class="row">${videoBtn(id)}${v === cur ? '' : `<button class="btn sm" data-a="useAlt" ${ctx} data-v="${v}">${t('use')}</button>`}</div></div>`).join('')}</div>`;
@@ -694,14 +712,17 @@ function wRow(w) {
  const vol = Math.round(w.vol || 0);
  return `<div class="it"><div class="grow"><b>${esc(w.dayName || '')}</b><div class="small mute">${fmtDate(w.date)} · ${w.entries.length} ${t('exercises', '').trim()} · ${vol.toLocaleString()} kg · ${Math.round((w.dur || 0) / 60)} ${t('min')}</div></div><button class="btn sm ghost danger" data-a="delW" data-v="${esc(w.id)}">${t('del')}</button></div>`;
 }
+const elapsedMs = a => (a.pausedAt || Date.now()) - a.start - (a.pausedMs || 0);
 function vSession() {
  const a = S.active, pl = S.plan, day = pl.dayList[a.di];
  const xx = dayExtras(day); a.x = a.x || {};
- return `<div class="card hero"><div class="row between"><div><div class="mute small">${t('dayOf', a.di + 1, pl.days)}</div><h1 style="margin:0">${esc(dayName(day))}</h1></div><b id="elapsed" style="font-size:22px;font-variant-numeric:tabular-nums">0:00</b></div></div>
+ return `<div class="card hero"><div class="row between"><div><div class="mute small">${t('dayOf', a.di + 1, pl.days)}</div><h1 style="margin:0">${esc(dayName(day))}</h1></div><div style="text-align:end"><b id="elapsed" style="font-size:22px;font-variant-numeric:tabular-nums">${Math.floor(elapsedMs(a) / 60000)}:${z(Math.floor(elapsedMs(a) / 1000) % 60)}</b>${a.pausedAt ? `<div class="small" style="color:var(--hi);font-weight:700">${t('paused')}</div>` : ''}</div></div>
+ <div class="row" style="margin-top:12px;gap:8px">${a.pausedAt ? `<button class="btn pri" data-a="resumeW">▶ ${t('resume')}</button>` : `<button class="btn" style="background:#ffffff1f;color:#fff;border-color:#ffffff59" data-a="pauseW">❚❚ ${t('pause')}</button>`}<button class="btn" style="background:#ffffff1f;color:#fff;border-color:#ffffff59" data-a="stopW">■ ${t('stop')}</button></div></div>
+ ${a.pausedAt ? `<div class="banner row between"><b>${t('paused')}</b><button class="btn sm pri" data-a="resumeW">${t('resume')}</button></div>` : ''}
  ${xx ? xBlock('warm', xx.warm, a.x) : ''}
  ${a.entries.map((e, ei) => {
   const sc = scheme(e.p, pl.level, pl.goal), l = lastFor(e.ex), sg = suggest(e.ex, sc);
-  return `<div class="card"><div class="row"><div class="grow"><h3>${esc(exName(e.ex))}</h3><div>${exTags(e.ex)}</div></div>${videoBtn(e.ex)}</div>${altStrip(e.p, e.v, `data-e="${ei}"`)}
+  return `<div class="card"><div class="row">${exPic(e.ex)}<div class="grow"><h3>${esc(exName(e.ex))}</h3><div>${exTags(e.ex)}</div></div>${videoBtn(e.ex)}</div>${altStrip(e.p, e.v, `data-e="${ei}"`)}
    <div class="hint" style="margin-top:6px">${sc.sets} × ${sc.lo}-${sc.hi}${sc.time ? ' ' + t('secs') : ''} · ${t('restS', sc.rest)}${l ? ` · ${t('last')}: ${esc(lastTxt(l))}` : ''}${sg ? ` · <b>${t('tryKg', sg)}</b>` : ''}</div>
    <table class="sets"><thead><tr><th>${t('set')}</th><th>${t('kg')}</th><th>${sc.time ? t('secs') : t('reps')}</th><th></th></tr></thead><tbody>
    ${e.sets.map((s, si) => `<tr class="${s.done ? 'done' : ''}"><td>${si + 1}</td>
@@ -723,18 +744,25 @@ function vPlan() {
  return `<div class="row between"><h1>${t('yourPlan')}</h1><div class="row"><button class="btn sm" data-a="tab" data-v="library">${t('library')}</button><button class="btn sm" data-a="editPlan">${t('editPlan')}</button></div></div>
  <p class="mute">${esc(L(SP[pl.split].n))} · ${pl.days}× · ${t(pl.level)} · ${t('g_' + pl.goal)}</p>
  <div class="card bars">${pl.dayList.map((d, di) => `<div class="b" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${t('dayOf', di + 1, pl.days)}</b> · ${esc(dayName(d))}</span><span class="chip acc">${t('exPerDay', d.slots.length)} · ${t('approx', dayMins(d, pl))}</span></div>`).join('')}</div>
- ${planPrefs()}
- <p class="small mute">${t('planNote')}</p>
- ${pl.dayList.map((d, di) => `<div class="card"><div class="row between"><div><h3>${t('dayOf', di + 1, pl.days)} · ${esc(dayName(d))}</h3><span class="small mute">${t('exPerDay', d.slots.length)} · ${t('approx', dayMins(d, pl))}</span></div><button class="btn sm pri" data-a="startW" data-v="${di}">${t('start')}</button></div>${d.slots.map((s, i) => exRow(s, i, pl)).join('')}${xLine(d)}</div>`).join('')}`;
+ ${S.prefsOpen ? planPrefs() : prefsSummary()}
+ ${pl.dayList.map((d, di) => `<div class="card"><div class="row between"><div><h3>${t('dayOf', di + 1, pl.days)} · ${esc(dayName(d))}</h3><span class="small mute">${t('exPerDay', d.slots.length)} · ${t('approx', dayMins(d, pl))}</span></div><button class="btn sm pri" data-a="startW" data-v="${di}">${t('start')}</button></div>${d.slots.map((s, i) => planRow(s, i, pl)).join('')}${xLine(d)}</div>`).join('')}`;
 }
 
+function prefsSummary() {
+ const pr = S.profile || {}, f = pr.focus || [];
+ return `<div class="card"><div class="row between"><h3 style="margin:0">${t('prefsT')}</h3><button class="btn sm pri" data-a="prefsOpen">${t('modPlan')}</button></div>
+ <p class="small" style="margin:8px 0 0">${pr.injury ? esc(pr.injury) : ''}${f.length ? ` ${f.map(m => `<span class="chip acc">${esc(L(MUS[m]))}</span>`).join(' ')}` : ''}${!pr.injury && !f.length ? `<span class="mute">${t('prefsNone')}</span>` : ''}</p>
+ ${S.plan.aiNotes ? `<div class="banner" style="white-space:pre-wrap"><b>${t('injAi')}</b>\n${esc(S.plan.aiNotes)}</div>` : ''}</div>`;
+}
+A.prefsOpen = () => { S.prefsOpen = true; S.focusDraft = null; S.injDraft = null; render(); };
+A.prefsClose = () => { S.prefsOpen = false; S.focusDraft = null; S.injDraft = null; render(); };
 function planPrefs() {
  const pr = S.profile || {}, fd = S.focusDraft || (S.focusDraft = [...(pr.focus || [])]);
  return `<div class="card"><h3>${t('injTitle')}</h3><p class="small mute">${t('injNote')}</p>
  <textarea id="injury" placeholder="${t('injPh')}">${esc(S.injDraft ?? pr.injury ?? '')}</textarea>
  <h3 style="margin-top:14px">${t('focusTitle')}</h3><p class="small mute">${t('focusNote')}</p>
  <div class="seg">${Object.keys(MUS).map(m => `<label><input type="checkbox" data-focus="${m}" ${fd.includes(m) ? 'checked' : ''}><span><span>${esc(L(MUS[m]))}</span></span></label>`).join('')}</div>
- <div style="margin-top:12px"><button class="btn pri" data-a="applyPrefs" ${S.busy ? 'disabled' : ''}>${S.busy ? t('injChecking') : t('applyPrefs')}</button></div>
+ <div class="row" style="margin-top:12px"><button class="btn pri" data-a="applyPrefs" ${S.busy ? 'disabled' : ''}>${S.busy ? t('injChecking') : t('applyPrefs')}</button><button class="btn ghost" data-a="prefsClose">${t('cancel')}</button></div>
  ${S.ai ? '' : `<p class="small mute">${t('aiOff')}</p>`}
  ${S.plan.aiNotes ? `<div class="banner" style="white-space:pre-wrap"><b>${t('injAi')}</b>\n${esc(S.plan.aiNotes)}</div>` : ''}</div>`;
 }
@@ -758,7 +786,7 @@ function vLibrary() {
  <p class="mute small">${Object.keys(EX).length + Object.keys(XT).length} ${t('exercises', '').trim()}</p>
  <input type="text" id="libQ" data-f="libQ" value="${esc(S.libQ || '')}" placeholder="${t('searchEx')}" autocomplete="off">
  <div class="scroll" style="margin:10px 0">${[['all', t('allCat')], ...cats].map(([k, n]) => `<button class="daychip ${k === cat ? 'cur' : ''}" data-a="libCat" data-v="${k}">${esc(n)}</button>`).join('')}</div>
- <div id="libList">${cats.filter(([k]) => cat === 'all' || k === cat).map(([k, n]) => { const items = all.filter(e => e.c === k && match(e)); return items.length ? `<h2>${esc(n)} <span class="chip">${items.length}</span></h2><div class="card">${items.map((e, i) => `<div class="ex"><div class="n">${i + 1}</div><div class="t"><b>${esc(exName(e.id))}</b><span class="small mute">${esc(L(EQ[e.eq]))}${EX[e.id] ? ' · ' + esc(L(MUS[P[e.p].m])) : ''}</span></div>${videoBtn(e.id)}</div>`).join('')}</div>` : ''; }).join('') || `<div class="card empty">–</div>`}</div>`;
+ <div id="libList">${cats.filter(([k]) => cat === 'all' || k === cat).map(([k, n]) => { const items = all.filter(e => e.c === k && match(e)); return items.length ? `<h2>${esc(n)} <span class="chip">${items.length}</span></h2><div class="card">${items.map((e, i) => `<div class="ex">${exPic(e.id, i + 1)}<div class="t"><b>${esc(exName(e.id))}</b><span class="small mute">${esc(L(EQ[e.eq]))}${EX[e.id] ? ' · ' + esc(L(MUS[P[e.p].m])) : ''}</span></div>${videoBtn(e.id)}</div>`).join('')}</div>` : ''; }).join('') || `<div class="card empty">–</div>`}</div>`;
 }
 
 /* ---------- Progress ---------- */
@@ -889,11 +917,61 @@ const mOpts = m => Array.isArray(m.options) && m.options.length ? m.options : [{
 const selOpt = (mp, mi) => { const o = mOpts(mp.meals[mi]); const s = mp.sel?.[mi] ?? 0; return o[s] ? s : 0; };
 const sumItems = (items, k) => items.reduce((b, i) => b + (+i[k] || 0), 0);
 function mpTotals(mp) { const o = {kcal:0, p:0, c:0, f:0}; mp.meals.forEach((m, mi) => { const it = mOpts(m)[selOpt(mp, mi)].items; for (const k in o) o[k] += sumItems(it, k); }); return o; }
+function vMpEdit() {
+ const mp = S.meal;
+ return `<div class="row between"><h1 style="margin:0">${t('mpEdit')}</h1><button class="btn pri" data-a="mpEditDone">${t('mpDone')}</button></div>
+ <label class="field"><span>${t('mpTitleL')}</span><input data-mpf="title" value="${esc(mp.title)}" maxlength="80"></label>
+ ${mp.meals.map((m, mi) => `<div class="card"><div class="grid2" style="display:grid;grid-template-columns:2fr 1fr;gap:8px">
+   <label class="field" style="margin-top:0"><span>${t('mealName')}</span><input data-mpf="name" data-m="${mi}" value="${esc(m.name)}" maxlength="60"></label>
+   <label class="field" style="margin-top:0"><span>${t('mealTime')}</span><input data-mpf="time" data-m="${mi}" value="${esc(m.time)}" maxlength="30" placeholder="9:00"></label></div>
+  ${m.options.map((o, oi) => `<div class="opt" style="display:block">
+   ${m.options.length > 1 ? `<label class="field" style="margin-top:0"><span>${t('optName')}</span><input data-mpf="label" data-m="${mi}" data-o="${oi}" value="${esc(o.label)}" maxlength="50" placeholder="${esc(t('mpOpt', oi + 1))}"></label>` : ''}
+   <div class="list">${o.items.length ? o.items.map((i, ii) => `<div class="it" style="padding:6px 0"><div class="grow"><span>${esc(S.lang === 'ar' ? (i.ar || i.en) : i.en)}</span><div class="small mute">${Math.round(i.kcal)} kcal · P ${r1(i.p)} · C ${r1(i.c)} · F ${r1(i.f)}</div></div><button class="btn sm ghost danger" data-a="mpItemDel" data-m="${mi}" data-o="${oi}" data-i="${ii}" aria-label="${t('del')}">✕</button></div>`).join('') : `<p class="small mute">${t('mpNoItems')}</p>`}</div>
+   <div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm pri" data-a="mpAddFood" data-m="${mi}" data-o="${oi}">${t('addFood')}</button>${m.options.length > 1 ? `<button class="btn sm ghost" data-a="mpOptDel" data-m="${mi}" data-o="${oi}">${t('delOpt')}</button>` : ''}<span class="small mute" style="margin-inline-start:auto">${Math.round(sumItems(o.items, 'kcal'))} kcal</span></div>
+  </div>`).join('')}
+  <div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="mpOptAdd" data-m="${mi}">${t('addOpt')}</button><button class="btn sm ghost danger" data-a="mpMealDel" data-m="${mi}">${t('delMeal')}</button></div></div>`).join('')}
+ <button class="btn" data-a="mpMealAdd" style="width:100%">${t('addMeal')}</button>
+ <p style="text-align:center;margin-top:14px"><button class="btn pri" data-a="mpEditDone">${t('mpDone')}</button></p>`;
+}
+const mpNorm = () => { S.meal.meals.forEach(m => { m.options = mOpts(m).map(o => ({label:o.label || '', items:o.items || []})); delete m.items; }); };
+const mpSave = () => { clearTimeout(S.mpT); S.mpT = setTimeout(saveMain, 500); };
+A.mpNew = () => { S.meal = {src:'me', title:t('myPlan'), notes:'', meals:[{name:t('mealN', 1), time:'', options:[{label:'', items:[]}]}], sel:{}, at:Date.now()}; S.mpEdit = true; saveMain(); render(); scrollTo(0, 0); };
+A.mpEditOn = () => { mpNorm(); S.mpEdit = true; render(); scrollTo(0, 0); };
+A.mpEditDone = () => { S.mpEdit = false; S.meal.meals = S.meal.meals.filter(m => m.options.some(o => o.items.length)).map(m => ({...m, options:m.options.filter(o => o.items.length)})); if (!S.meal.meals.length) S.meal = null; saveMain(); render(); scrollTo(0, 0); };
+A.mpMealAdd = () => { S.meal.meals.push({name:t('mealN', S.meal.meals.length + 1), time:'', options:[{label:'', items:[]}]}); mpSave(); render(); };
+A.mpMealDel = b => { S.meal.meals.splice(+b.dataset.m, 1); S.meal.sel = {}; mpSave(); render(); };
+A.mpOptAdd = b => { S.meal.meals[+b.dataset.m].options.push({label:'', items:[]}); mpSave(); render(); };
+A.mpOptDel = b => { const m = S.meal.meals[+b.dataset.m]; m.options.splice(+b.dataset.o, 1); if (S.meal.sel) delete S.meal.sel[+b.dataset.m]; mpSave(); render(); };
+A.mpItemDel = b => { S.meal.meals[+b.dataset.m].options[+b.dataset.o].items.splice(+b.dataset.i, 1); mpSave(); render(); };
+function mpFoodList(q) {
+ const r = q ? FOODS.filter(f => f.en.toLowerCase().includes(q.toLowerCase()) || f.ar.includes(q)) : FOODS;
+ return r.map(f => `<div class="it"><div class="grow"><b>${esc(S.lang === 'ar' ? f.ar : f.en)}</b><div class="small mute">${f.kcal} kcal · P ${f.p} · C ${f.c} · F ${f.f}</div></div><button class="btn sm pri" data-a="mpFoodPick" data-v="${f.id}">+</button></div>`).join('') || '<p class="mute">–</p>';
+}
+A.mpAddFood = b => {
+ S.mpTarget = [+b.dataset.m, +b.dataset.o]; S.mpQty = 1;
+ openSheet(`<div class="row between"><h3>${t('addFood')}</h3><button class="btn sm ghost" data-a="closeSheet" aria-label="Close">✕</button></div>
+ <div class="field" style="margin-top:0"><span>${t('qty')}</span>${radio('mpQty', S.mpQty, [0.5, 1, 1.5, 2, 3, 4].map(x => [x, '×' + x]))}</div>
+ <input type="text" id="mpFoodQ" placeholder="${t('searchFood2')}" autocomplete="off">
+ <div class="list" id="mpFoodRes" style="max-height:40vh;overflow:auto;margin-top:8px">${mpFoodList('')}</div>
+ <h3 style="margin-top:14px">${t('customFood')}</h3>
+ <label class="field" style="margin-top:0"><span>${t('foodName')}</span><input id="mpc_n" maxlength="80"></label>
+ <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">${[['k', 'kcal'], ['p', 'P (g)'], ['c', 'C (g)'], ['f', 'F (g)']].map(([k, n]) => `<label class="field" style="margin-top:0"><span>${n}</span><input id="mpc_${k}" type="number" inputmode="decimal" min="0"></label>`).join('')}</div>
+ <button class="btn pri" data-a="mpCustomAdd" style="margin-top:8px">${t('addIt')}</button>`);
+};
+function mpPushItem(it, own) {
+ const [m, o] = S.mpTarget, q = own ? 1 : +S.mpQty || 1;
+ const k = x => r1((+x || 0) * q);
+ S.meal.meals[m].options[o].items.push({en:(q !== 1 ? q + '× ' : '') + it.en, ar:(q !== 1 ? q + '× ' : '') + (it.ar || it.en), kcal:k(it.kcal), p:k(it.p), c:k(it.c), f:k(it.f)});
+ closeSheet(); mpSave(); render();
+}
+A.mpFoodPick = b => { const f = FOODS.find(x => x.id === b.dataset.v); if (f) mpPushItem(f); };
+A.mpCustomAdd = () => { const n = $('#mpc_n')?.value.trim(); if (!n) { $('#mpc_n')?.focus(); return; } mpPushItem({en:n, ar:n, kcal:num($('#mpc_k').value), p:num($('#mpc_p').value), c:num($('#mpc_c').value), f:num($('#mpc_f').value)}, true); };
 function vMealPlan() {
+ if (S.mpEdit && S.meal) return vMpEdit();
  const mp = S.meal;
  const tg = targets();
  const tt = mp ? mpTotals(mp) : null;
- return `${mp ? `<div class="card hero"><div class="mute small">${mp.src === 'coach' ? t('mpFrom') : t('mpByAi')}</div><h1>${esc(mp.title || t('planTab'))}</h1><p class="mute">${Math.round(tt.kcal)} kcal · P ${Math.round(tt.p)} g · C ${Math.round(tt.c)} g · F ${Math.round(tt.f)} g</p><p class="mute small">${t('mpSelNote')}</p></div>
+ return `${mp ? `<div class="card hero"><div class="mute small">${mp.src === 'coach' ? t('mpFrom') : mp.src === 'me' ? t('mpByMe') : t('mpByAi')}</div><h1>${esc(mp.title || t('planTab'))}</h1><p class="mute">${Math.round(tt.kcal)} kcal · P ${Math.round(tt.p)} g · C ${Math.round(tt.c)} g · F ${Math.round(tt.f)} g</p><p class="mute small">${t('mpSelNote')}</p></div>
  ${mp.meals.map((m, mi) => { const os = mOpts(m), si = selOpt(mp, mi); return `<div class="card"><div class="row between"><div><h3>${esc(m.name)}</h3>${m.time ? `<span class="small mute">${esc(m.time)}</span>` : ''}</div>${os.length > 1 ? `<span class="chip">${t('mpOptN', os.length)}</span>` : ''}</div>
   ${os.map((o, oi) => `<div class="opt ${oi === si ? 'cur' : ''}" style="display:block">
    <div class="row between"><b>${os.length > 1 ? esc(o.label || t('mpOpt', oi + 1)) : ''}</b><span class="small mute">${Math.round(sumItems(o.items, 'kcal'))} kcal · P ${Math.round(sumItems(o.items, 'p'))} g</span></div>
@@ -901,7 +979,7 @@ function vMealPlan() {
    <div class="row">${os.length > 1 ? (oi === si ? `<span class="chip acc">✓ ${t('mpChosen')}</span>` : `<button class="btn sm" data-a="mpSel" data-m="${mi}" data-v="${oi}">${t('mpChoose')}</button>`) : ''}<button class="btn sm pri" data-a="mpLog" data-m="${mi}" data-v="${oi}">${t('mpLog')}</button></div>
   </div>`).join('')}</div>`; }).join('')}
  ${mp.notes ? `<div class="card"><p style="white-space:pre-wrap;margin:0">${esc(mp.notes)}</p></div>` : ''}
- <p style="text-align:center"><button class="btn ghost danger" data-a="mpDel">${t('mpDel')}</button></p>` : `<div class="card empty">${t('mpNone')}</div>`}
+ <p style="text-align:center"><button class="btn" data-a="mpEditOn">${t('mpEdit')}</button> <button class="btn ghost danger" data-a="mpDel">${t('mpDel')}</button></p>` : `<div class="card"><h3>${t('mpCreateT')}</h3><p class="small mute">${t('mpCreateP')}</p><button class="btn pri" data-a="mpNew">${t('mpCreate')}</button></div>`}
  ${S.ai ? `<div class="card"><h3>${t('mpAi')}</h3><p class="small mute">${t('mpAiNote')} (${tg.kcal} kcal · P ${tg.p} g · C ${tg.c} g · F ${tg.f} g)</p>
   <div class="field"><span>${t('mpMeals')}</span>${radio('mpMeals', S.mpMeals || 4, [3,4,5,6].map(x => [x, String(x)]))}</div>
   <div class="field"><span>${t('mpOptsPer')}</span>${radio('mpOptsN', S.mpOptsN || 2, [1,2,3].map(x => [x, String(x)]))}</div>
@@ -909,7 +987,7 @@ function vMealPlan() {
   <button class="btn pri" data-a="mpMake" ${S.busy ? 'disabled' : ''}>${S.busy ? t('mpBusy') : t('mpMake')}</button></div>
  <div class="card"><h3>${t('mpImport')}</h3><p class="small mute">${t('mpImportNote')}</p>
   <label class="field"><span>${t('mpPaste')}</span><textarea id="mpText" style="min-height:120px"></textarea></label>
-  <div class="row"><button class="btn pri" data-a="mpImp" ${S.busy ? 'disabled' : ''}>${S.busy ? t('mpBusy') : t('mpImp')}</button>${S.aiImg ? `<label class="btn" style="display:inline-flex;align-items:center">${t('mpPhoto')}<input type="file" accept="image/*" id="mpPhoto" hidden></label>` : ''}</div></div>` : `<p class="small mute">${t('aiOff')}</p>`}`;
+  <div class="row"><button class="btn pri" data-a="mpImp" ${S.busy ? 'disabled' : ''}>${S.busy ? t('mpBusy') : t('mpImp')}</button>${S.aiImg ? `<label class="btn" style="display:inline-flex;align-items:center">${t('mpPhoto')}<input type="file" accept="image/*" id="mpPhoto" hidden></label>` : ''}</div></div>` : `<p class="small mute">${t('mpAiNeed')}</p>`}`;
 }
 const MP_FMT = 'Return JSON only: {"title":"short plan name","notes":"short tips, plain text","meals":[{"name":"meal name","time":"suggested time or empty","options":[{"label":"short option name","items":[{"en":"English food name with portion","ar":"Arabic food name with portion","kcal":number,"p":grams protein,"c":grams carbs,"f":grams fat}]}]}]}. Each option of a meal is a full alternative for that meal (the athlete eats ONE option per meal), so every option of the same meal should have similar calories and protein.';
 function cleanMeal(v, src) {
@@ -955,7 +1033,6 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 let pendingDel = null;
 function askDelete(fn) { pendingDel = fn; openSheet(`<h3>${t('confirmDel')}</h3><div class="row" style="margin-top:14px"><button class="btn pri grow" data-a="confirmDel">${t('yes')}</button><button class="btn grow" data-a="closeSheet">${t('cancel')}</button></div>`); }
 
-const A = {};
 A.tab = b => { S.tab = b.dataset.v; S.pickDay = null; render(); scrollTo(0, 0); snap(); };
 A.libCat = b => { S.libCat = b.dataset.v; render(); };
 A.xTick = b => { const a = S.active; a.x = a.x || {}; a.x[b.dataset.v] = !a.x[b.dataset.v]; saveActive(); render(); };
@@ -977,7 +1054,7 @@ A.mpLog = async b => {
 };
 A.mpSel = b => { S.meal.sel = {...(S.meal.sel || {}), [+b.dataset.m]: +b.dataset.v}; saveMain(); render();
 };
-A.mpDel = () => askDelete(() => { S.meal = null; saveMain(); });
+A.mpDel = () => askDelete(() => { S.meal = null; S.mpEdit = false; saveMain(); });
 A.mpMake = () => { const prefs = $('#mpPrefs')?.value.trim() || ''; const tg = targets();
  mpRun(`You are a sports nutritionist in Egypt. Create a one-day meal plan the athlete can repeat, with ${S.mpMeals || 4} meals and ${S.mpOptsN || 2} option(s) per meal, using common Egyptian foods. Choosing any one option per meal should hit about ${tg.kcal} kcal, ${tg.p} g protein, ${tg.c} g carbs, ${tg.f} g fat. Fit it to the InBody results and goal. Preferences: ${prefs || 'none'}. Write meal names and notes in ${S.lang === 'ar' ? 'Egyptian Arabic' : 'English'}. ${MP_FMT}\n\nATHLETE DATA\n${aiContext()}`, {}, 'ai'); };
 A.mpImp = () => { const txt = $('#mpText')?.value.trim(); if (!txt) return;
@@ -1020,11 +1097,24 @@ A.remSet = b => { const e = S.active.entries[+b.dataset.e]; if (e.sets.length > 
 A.finishW = async () => {
  const a = S.active, pl = S.plan;
  const entries = a.entries.map(e => ({ex:e.ex, p:e.p, sets:e.sets.filter(s => s.done || (s.reps && s.kg != null)).map(s => ({kg:s.kg || 0, reps:s.reps || 0}))})).filter(e => e.sets.length);
- const w = {id:uid(), date:ymd(), ts:Date.now(), di:a.di, dayName:dayName(pl.dayList[a.di]), dur:Math.round((Date.now() - a.start) / 1000), entries, vol:entries.reduce((x, e) => x + e.sets.reduce((y, s) => y + s.kg * s.reps, 0), 0)};
+ const w = {id:uid(), date:ymd(), ts:Date.now(), di:a.di, dayName:dayName(pl.dayList[a.di]), dur:Math.round(elapsedMs(a) / 1000), entries, vol:entries.reduce((x, e) => x + e.sets.reduce((y, s) => y + s.kg * s.reps, 0), 0)};
  stopTimer();
  if (entries.length) { S.workouts.unshift(w); await store.put('workouts', w.id, w); pl.next = (a.di + 1) % pl.days; saveMain(); toast(t('saved')); }
  S.active = null; S.pickDay = null; saveActive(); render(); scrollTo(0, 0); snap();
 };
+A.pauseW = () => {
+ const a = S.active; if (!a || a.pausedAt) return;
+ a.pausedAt = Date.now(); a.restLeft = timer.end > Date.now() ? timer.end - Date.now() : 0; stopTimer(); saveActive(); render();
+};
+A.resumeW = () => {
+ const a = S.active; if (!a?.pausedAt) return;
+ a.pausedMs = (a.pausedMs || 0) + (Date.now() - a.pausedAt); a.pausedAt = null;
+ const rl = a.restLeft; a.restLeft = 0; saveActive(); render(); if (rl > 0) startTimer(rl / 1000);
+};
+A.stopW = () => openSheet(`<h3>${t('stopT')}</h3><p class="mute">${t('stopP')}</p><div style="display:grid;gap:8px">
+ <button class="btn pri" data-a="stopSave">${t('stopSave')}</button><button class="btn danger" data-a="stopDiscard">${t('stopDiscard')}</button><button class="btn ghost" data-a="closeSheet">${t('keepGoing')}</button></div>`);
+A.stopSave = () => { closeSheet(); A.finishW(); };
+A.stopDiscard = () => { closeSheet(); S.active = null; stopTimer(); saveActive(); render(); scrollTo(0, 0); snap(); };
 A.discardW = () => askDelete(() => { S.active = null; stopTimer(); saveActive(); snap(); });
 A.delW = b => askDelete(async () => { const id = b.dataset.v; S.workouts = S.workouts.filter(w => w.id !== id); await store.del('workouts', id); });
 A.swapOpen = b => {
@@ -1042,7 +1132,7 @@ A.applyPrefs = async () => {
  pl.next = old.next || 0;
  pl.dayList.forEach((d, di) => d.slots.forEach(s => { const o = old.dayList[di]?.slots.find(x => x.p === s.p && !x.f === !s.f); if (o && !old.aiNotes) s.v = o.v; }));
  if (injury && S.ai) { S.busy = true; render(); try { await injuryReview(pl, injury); } catch (e) { toast(t('err')); } S.busy = false; }
- S.plan = pl; saveMain(); render(); toast(t('planUpdated'));
+ S.plan = pl; S.prefsOpen = false; saveMain(); render(); toast(t('planUpdated'));
 };
 A.useAlt = b => { S.swapCtx = b.dataset.e != null ? {e:+b.dataset.e} : {d:+b.dataset.d, s:+b.dataset.s}; A.useSwap(b); };
 A.useSwap = b => {
@@ -1122,6 +1212,8 @@ document.addEventListener('input', e => {
  if (el.dataset.ib && S.ibDraft) { S.ibDraft[el.dataset.ib] = el.value; return; }
  if (el.dataset.f === 'foodQ') { S.foodQ = el.value; const q = el.value.trim().toLowerCase(); $('#foodRes').innerHTML = foodResults(q ? FOODS.filter(f => f.en.toLowerCase().includes(q) || f.ar.includes(el.value.trim())).slice(0, 20) : []); return; }
  if (el.id === 'injury') { S.injDraft = el.value; return; }
+ if (el.id === 'mpFoodQ') { $('#mpFoodRes').innerHTML = mpFoodList(el.value.trim()); return; }
+ if (el.dataset.mpf && S.meal) { const f = el.dataset.mpf, m = S.meal.meals[+el.dataset.m]; if (f === 'title') S.meal.title = el.value; else if (f === 'label') m.options[+el.dataset.o].label = el.value; else m[f] = el.value; mpSave(); return; }
  if (el.dataset.sw && S.draft) { (S.draft.startKg = S.draft.startKg || {})[el.dataset.sw] = el.value; return; }
  if (el.dataset.f === 'libQ') { S.libQ = el.value; const pos = el.selectionStart; render(); const n = $('#libQ'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch {} } return; }
  if (el.dataset.f && S.draft && el.type !== 'radio') S.draft[el.dataset.f] = el.value;
@@ -1129,6 +1221,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', async e => {
  const el = e.target, f = el.dataset.f;
  if (f === 'authv') { ACC.view = el.value; ACC.msg = ''; render(); return; }
+ if (f === 'mpQty') { S.mpQty = +el.value; return; }
  if (el.id === 'ibPhoto' && el.files?.[0]) return readIbPhoto(el.files[0]);
  if (el.id === 'mpPhoto' && el.files?.[0]) return mpPhoto(el.files[0]);
  if (el.dataset.focus) { const fd = S.focusDraft || (S.focusDraft = []); const m = el.dataset.focus; if (el.checked) { if (!fd.includes(m)) fd.push(m); } else fd.splice(fd.indexOf(m), 1); return; }
@@ -1180,7 +1273,7 @@ function tick() {
  else $('#tmLabel').textContent = t('rest');
 }
 function stopTimer() { clearInterval(timer.iv); timer.iv = 0; timer.end = 0; try { timer.osc?.forEach(o => o.stop()); } catch {} timer.osc = []; $('#timer').classList.remove('on'); }
-setInterval(() => { const el = $('#elapsed'); if (el && S.active) { const s = Math.floor((Date.now() - S.active.start) / 1000); el.textContent = Math.floor(s / 60) + ':' + z(s % 60); } }, 1000);
+setInterval(() => { const el = $('#elapsed'); if (el && S.active) { const s = Math.floor(elapsedMs(S.active) / 1000); el.textContent = Math.floor(s / 60) + ':' + z(s % 60); } }, 1000);
 
 /* ================= ACCOUNTS (own website) ================= */
 function vAuth() {
