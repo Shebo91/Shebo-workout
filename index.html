@@ -156,6 +156,11 @@ ul.an li{margin:4px 0}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .pic .pn{position:absolute;inset-inline-start:3px;top:3px;background:#000a;color:#fff;font-weight:800;font-size:11px;border-radius:6px;padding:0 5px;line-height:17px}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pics img{width:100%;border-radius:12px;display:block}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin-top:10px}
+.cal .cd{position:relative;padding:7px 0;border-radius:9px;font-variant-numeric:tabular-nums}
+.cal .cd.on{background:var(--acc);color:#fff;font-weight:800}
+.cal .cd.td{outline:2px solid var(--hi);outline-offset:-2px}
+.cal .cd i{position:absolute;top:-6px;inset-inline-end:-2px;font-style:normal;font-size:11px}
 .authbox{max-width:440px;margin:18px auto 0}
 .hbtn.dot{box-shadow:0 0 0 3px var(--hi)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -343,9 +348,11 @@ Object.assign(T.ar, {theme:'ألوان التطبيق', skin_steel:'رمادي +
  mpImport:'ضيف نظام من كوتش تاني', mpImportNote:'الصق نص النظام، أو ارفع صورة أو سكرين شوت ليه. الذكاء الاصطناعي هيحافظ على أكل وكميات الكوتش ويضيف القيم الغذائية.', mpPaste:'الصق النظام هنا', mpPhoto:'ارفع صورة', mpMake:'اعمل النظام', mpImp:'ضيف النظام', mpBusy:'بجهز النظام…', mpLog:'سجّل الوجبة دي', mpFrom:'من الكوتش بتاعك', mpByAi:'معمول بـ Shebo AI',
  mpNone:'لسه مفيش نظام أكل. اعمل واحد بالذكاء الاصطناعي أو ضيف نظام الكوتش بتاعك من تحت.', mpDel:'شيل النظام', mpLogged:'اتضاف للنهارده', exPerDay:'{0} تمارين'});
 
-Object.assign(T.en, {mpByMe:'Your own plan', photo:'Photo', picNote:'Start and end position.', prefsT:'Injuries and focus muscles', prefsNone:'Nothing added yet.', modPlan:'Modify', pause:'Pause', resume:'Resume', stop:'Stop', paused:'Paused', stopT:'Stop this workout?', stopP:'You can save the sets you finished, or throw this workout away.', stopSave:'Save what I did and finish', stopDiscard:'Discard this workout', keepGoing:'Keep training', mpCreateT:'Create your meal plan', mpCreateP:'Build it meal by meal: pick foods from the list or add your own with their calories. If a meal has choices, add options. The day total counts only the option you choose.', mpCreate:'Create meal plan', mpEdit:'Edit meal plan', mpDone:'Done', mpTitleL:'Plan name', mealName:'Meal name', mealTime:'Time', optName:'Option name', addFood:'+ Add food', addOpt:'+ Add option', delOpt:'Remove option', delMeal:'Remove meal', addMeal:'+ Add meal', customFood:'Your own food', foodName:'Food name', qty:'Amount', mpNoItems:'No foods yet.', mpAiNeed:'Reading a coach\'s plan from a photo or text needs the AI coach, which is off. Create the plan here instead.', mealN:'Meal {0}', myPlan:'My meal plan', addIt:'Add', searchFood2:'Search foods',
+Object.assign(T.en, {newPr:'New PR! {0}: {1} kg × {2}', prs:'{0} new PR(s)', deloadT:'Lighter week', deloadP:'Week {0} of your plan is a recovery week: about 10% less weight and one set less. Next week you go back up.', target:'Target {0}', tUp:'add weight', tDown:'a bit lighter', calendar:'Calendar', streak:'Week streak', streakNote:'Weeks in a row hitting {0} workouts', monthN:'{0} workouts this month', backup:'Backup', backupDl:'Download backup file', backupUp:'Restore from backup', backupNote:'Saves all your workouts, plan, InBody, food and meal plan to a file on your phone.', restoreQ:'Restore this backup? It adds its workouts, InBody and food, and replaces your plan and settings.', restored:'Backup restored.', badFile:'That is not a Shebo backup file.', offline:'Offline: changes are saved and will sync when you\'re back online.', synced:'Back online. Changes synced.',
+ mpByMe:'Your own plan', photo:'Photo', picNote:'Start and end position.', prefsT:'Injuries and focus muscles', prefsNone:'Nothing added yet.', modPlan:'Modify', pause:'Pause', resume:'Resume', stop:'Stop', paused:'Paused', stopT:'Stop this workout?', stopP:'You can save the sets you finished, or throw this workout away.', stopSave:'Save what I did and finish', stopDiscard:'Discard this workout', keepGoing:'Keep training', mpCreateT:'Create your meal plan', mpCreateP:'Build it meal by meal: pick foods from the list or add your own with their calories. If a meal has choices, add options. The day total counts only the option you choose.', mpCreate:'Create meal plan', mpEdit:'Edit meal plan', mpDone:'Done', mpTitleL:'Plan name', mealName:'Meal name', mealTime:'Time', optName:'Option name', addFood:'+ Add food', addOpt:'+ Add option', delOpt:'Remove option', delMeal:'Remove meal', addMeal:'+ Add meal', customFood:'Your own food', foodName:'Food name', qty:'Amount', mpNoItems:'No foods yet.', mpAiNeed:'Reading a coach\'s plan from a photo or text needs the AI coach, which is off. Create the plan here instead.', mealN:'Meal {0}', myPlan:'My meal plan', addIt:'Add', searchFood2:'Search foods',
  noPlanT:'No plan yet', noPlanP:'Add your training plan: pick your split, days per week and level, and Shebo builds it for you.', noPlanBtn:'Add my plan', mpReplaced:'Logged. This meal\'s earlier choice was replaced.', signIn:'Sign in', signUp:'Create account', authName:'Your name', email:'Email', password:'Password', pwHint:'At least 8 characters', forgot:'Forgot password?', authBad:'Wrong email or password.', authEmail:'Type your email first, then tap Forgot password.', resetSent:'We sent you an email with a link to set a new password.', checkEmail:'Account created. Open the email we sent you to confirm it, then sign in.', newPw:'New password', savePw:'Save password', authIntro:'Sign in to your Shebo account. New here? Create an account and the admin will approve it.', pendingT:'Waiting for approval', pendingP:'Your account {0} was created. The admin needs to approve it before you can use Shebo Workout. Check again later.', checkAgain:'Check again', signOut:'Sign out', signedAs:'Signed in as {0}', users:'Users', usersWaiting:'{0} waiting', approve:'Approve', block:'Remove access', approved:'Approved', waiting:'Waiting', adminTag:'Admin', you:'You', pendingN:'{0} new account(s) waiting for your approval (Settings > Users).', sbMode:'Saved to your Shebo account.', aiLimit:'You reached today\'s AI limit. Try again tomorrow.', aiRefused:'The coach could not answer that one. Try asking another way.', loading2:'Loading…'});
-Object.assign(T.ar, {mpByMe:'نظامك الخاص', photo:'صورة', picNote:'وضع البداية والنهاية.', prefsT:'الإصابات والعضلات اللي محتاجة تركيز', prefsNone:'لسه مفيش حاجة متضافة.', modPlan:'تعديل', pause:'إيقاف مؤقت', resume:'كمّل', stop:'إنهاء', paused:'متوقف مؤقتًا', stopT:'تنهي التمرين ده؟', stopP:'ممكن تحفظ المجموعات اللي خلصتها، أو تلغي التمرين ده.', stopSave:'احفظ اللي عملته وأنهي', stopDiscard:'إلغاء التمرين', keepGoing:'كمّل تمرين', mpCreateT:'اعمل نظامك الغذائي', mpCreateP:'اعمله وجبة وجبة: اختار الأكل من القائمة أو ضيف أكلك بسعراته. لو الوجبة فيها اختيارات، ضيف اختيارات. إجمالي اليوم بيحسب الاختيار اللي تختاره بس.', mpCreate:'اعمل النظام', mpEdit:'عدّل النظام', mpDone:'تم', mpTitleL:'اسم النظام', mealName:'اسم الوجبة', mealTime:'المعاد', optName:'اسم الاختيار', addFood:'+ ضيف أكل', addOpt:'+ ضيف اختيار', delOpt:'شيل الاختيار', delMeal:'شيل الوجبة', addMeal:'+ ضيف وجبة', customFood:'أكل من عندك', foodName:'اسم الأكل', qty:'الكمية', mpNoItems:'لسه مفيش أكل.', mpAiNeed:'قراءة نظام المدرب من صورة أو نص محتاجة المدرب الذكي، وهو مقفول. اعمل النظام هنا بدل كده.', mealN:'وجبة {0}', myPlan:'نظامي الغذائي', addIt:'ضيف', searchFood2:'دوّر على أكل',
+Object.assign(T.ar, {newPr:'رقم قياسي جديد! {0}: {1} كجم × {2}', prs:'{0} رقم قياسي جديد', deloadT:'أسبوع خفيف', deloadP:'الأسبوع {0} من برنامجك أسبوع ريكفري: وزن أقل حوالي 10% ومجموعة أقل. الأسبوع الجاي ترجع تزود.', target:'المطلوب {0}', tUp:'زوّد وزن', tDown:'أخف شوية', calendar:'التقويم', streak:'أسابيع متتالية', streakNote:'أسابيع ورا بعض عملت فيها {0} تمرينات', monthN:'{0} تمرين الشهر ده', backup:'نسخة احتياطية', backupDl:'نزّل ملف النسخة الاحتياطية', backupUp:'استرجع من نسخة احتياطية', backupNote:'بيحفظ كل تمريناتك وبرنامجك والإن بادي والأكل والنظام الغذائي في ملف على موبايلك.', restoreQ:'تسترجع النسخة دي؟ هتضيف تمريناتها والإن بادي والأكل، وهتبدل برنامجك وإعداداتك.', restored:'النسخة اترجعت.', badFile:'ده مش ملف نسخة احتياطية من شيبو.', offline:'مفيش نت: التغييرات محفوظة وهتتزامن لما النت يرجع.', synced:'النت رجع. التغييرات اتزامنت.',
+ mpByMe:'نظامك الخاص', photo:'صورة', picNote:'وضع البداية والنهاية.', prefsT:'الإصابات والعضلات اللي محتاجة تركيز', prefsNone:'لسه مفيش حاجة متضافة.', modPlan:'تعديل', pause:'إيقاف مؤقت', resume:'كمّل', stop:'إنهاء', paused:'متوقف مؤقتًا', stopT:'تنهي التمرين ده؟', stopP:'ممكن تحفظ المجموعات اللي خلصتها، أو تلغي التمرين ده.', stopSave:'احفظ اللي عملته وأنهي', stopDiscard:'إلغاء التمرين', keepGoing:'كمّل تمرين', mpCreateT:'اعمل نظامك الغذائي', mpCreateP:'اعمله وجبة وجبة: اختار الأكل من القائمة أو ضيف أكلك بسعراته. لو الوجبة فيها اختيارات، ضيف اختيارات. إجمالي اليوم بيحسب الاختيار اللي تختاره بس.', mpCreate:'اعمل النظام', mpEdit:'عدّل النظام', mpDone:'تم', mpTitleL:'اسم النظام', mealName:'اسم الوجبة', mealTime:'المعاد', optName:'اسم الاختيار', addFood:'+ ضيف أكل', addOpt:'+ ضيف اختيار', delOpt:'شيل الاختيار', delMeal:'شيل الوجبة', addMeal:'+ ضيف وجبة', customFood:'أكل من عندك', foodName:'اسم الأكل', qty:'الكمية', mpNoItems:'لسه مفيش أكل.', mpAiNeed:'قراءة نظام المدرب من صورة أو نص محتاجة المدرب الذكي، وهو مقفول. اعمل النظام هنا بدل كده.', mealN:'وجبة {0}', myPlan:'نظامي الغذائي', addIt:'ضيف', searchFood2:'دوّر على أكل',
  noPlanT:'لسه مفيش برنامج', noPlanP:'ضيف برنامج التمرين بتاعك: اختار التقسيمة وعدد الأيام والمستوى، وشيبو هيعملهولك.', noPlanBtn:'ضيف برنامجي', mpReplaced:'اتسجل. الاختيار اللي قبله للوجبة دي اتشال.', signIn:'تسجيل الدخول', signUp:'حساب جديد', authName:'اسمك', email:'الإيميل', password:'كلمة السر', pwHint:'8 حروف على الأقل', forgot:'نسيت كلمة السر؟', authBad:'الإيميل أو كلمة السر غلط.', authEmail:'اكتب الإيميل الأول وبعدين دوس نسيت كلمة السر.', resetSent:'بعتنالك إيميل فيه لينك تعمل بيه كلمة سر جديدة.', checkEmail:'الحساب اتعمل. افتح الإيميل اللي بعتناه وأكّد الحساب، وبعدين سجّل دخول.', newPw:'كلمة السر الجديدة', savePw:'احفظ كلمة السر', authIntro:'سجّل دخول بحساب شيبو بتاعك. جديد؟ اعمل حساب والأدمن هيوافق عليه.', pendingT:'مستني الموافقة', pendingP:'حسابك {0} اتعمل. الأدمن لازم يوافق عليه قبل ما تستخدم Shebo Workout. جرّب تاني بعدين.', checkAgain:'جرّب تاني', signOut:'تسجيل خروج', signedAs:'داخل باسم {0}', users:'المستخدمين', usersWaiting:'{0} مستنيين', approve:'وافق', block:'اقفل الدخول', approved:'متوافق عليه', waiting:'مستني', adminTag:'أدمن', you:'إنت', pendingN:'فيه {0} حساب جديد مستني موافقتك (الإعدادات > المستخدمين).', sbMode:'محفوظ على حساب شيبو بتاعك.', aiLimit:'وصلت لحد الذكاء الاصطناعي النهارده. جرّب بكرة.', aiRefused:'المدرب مقدرش يرد على ده. جرّب تسأل بطريقة تانية.', loading2:'بيحمّل…'});
 Object.assign(T.en, {video:'Video', altsTitle:'Alternatives · tap Use to switch', focusTag:'Focus', planNote:'Each exercise shows its 3 alternatives with videos. Tap Use to switch; your choice is kept for next time.',
  injTitle:'Injuries or pain', injNote:'Describe any injury or pain. The AI coach checks every exercise and swaps or removes the risky ones.', injPh:'e.g. lower back pain, right shoulder impingement, knee surgery last year',
@@ -415,6 +422,27 @@ const store = {
  lk: k => 'shebo:' + k,
  lget(k, d) { try { const v = localStorage.getItem(this.lk(k)); return v ? JSON.parse(v) : d; } catch { return d; } },
  lset(k, v) { try { localStorage.setItem(this.lk(k), JSON.stringify(v)); } catch {} },
+ net: e => !navigator.onLine || /fetch|network|load failed/i.test(String(e?.message || e)),
+ outbox() { return this.lget('outbox:' + this.uid, []); },
+ queue(op) { const o = this.outbox(); o.push(op); this.lset('outbox:' + this.uid, o); S.offline = true; },
+ async run(op) {
+  const q = this.sb.from(op.t);
+  const r = op.k === 'up' ? await q.upsert(op.row) : await q.delete().eq('user_id', this.uid).eq('coll', op.row.coll).eq('id', op.row.id);
+  return r.error;
+ },
+ async flush() {
+  if (!this.sb || !navigator.onLine) return;
+  const o = this.outbox(); if (!o.length) return;
+  const left = [];
+  for (const op of o) { const err = await this.run(op).catch(e => e); if (err && this.net(err)) left.push(op); }
+  this.lset('outbox:' + this.uid, left);
+  if (!left.length && S.offline) { S.offline = false; toast(t('synced')); render(); }
+ },
+ async send(op) {
+  if (this.outbox().length) { this.queue(op); this.flush(); return; }
+  const err = await this.run(op).catch(e => e);
+  if (err) { if (this.net(err)) { this.queue(op); toast(t('offline')); } else toast(t('err')); }
+ },
  async getMain() {
   if (this.sb) { const {data, error} = await this.sb.from('app_main').select('data').eq('user_id', this.uid).maybeSingle(); if (error) throw error; return data?.data || {}; }
   if (!this.db) return this.lget('main', {});
@@ -423,7 +451,7 @@ const store = {
  q: Promise.resolve(),
  async setMain(obj) {
   const body = JSON.parse(JSON.stringify(obj));
-  if (this.sb) { this.q = this.q.then(async () => { const {error} = await this.sb.from('app_main').upsert({user_id:this.uid, data:body, updated_at:new Date().toISOString()}); if (error) throw error; }).catch(() => toast(t('err'))); return this.q; }
+  if (this.sb) { this.q = this.q.then(() => this.send({t:'app_main', k:'up', row:{user_id:this.uid, data:body, updated_at:new Date().toISOString()}})); return this.q; }
   if (!this.db) return this.lset('main', obj);
   this.q = this.q.then(() => this.root.set(body)).catch(e => toast(t('err')));
   return this.q;
@@ -442,17 +470,21 @@ const store = {
   const s = await this.root.collection(c).get(); return s.docs.map(d => ({...structuredClone(d.data()), id: d.id}));
  },
  async put(c, id, obj) {
-  if (this.sb) { const {error} = await this.sb.from('app_docs').upsert({user_id:this.uid, coll:c, id:String(id), data:JSON.parse(JSON.stringify({...obj, id})), updated_at:new Date().toISOString()}); if (error) toast(t('err')); return; }
+  if (this.sb) { saveSnap(); return this.send({t:'app_docs', k:'up', row:{user_id:this.uid, coll:c, id:String(id), data:JSON.parse(JSON.stringify({...obj, id})), updated_at:new Date().toISOString()}}); }
   if (!this.db) { const m = this.lget('c:' + c, {}); m[id] = {...obj, id}; return this.lset('c:' + c, m); }
   try { await this.root.collection(c).doc(id).set(JSON.parse(JSON.stringify({...obj, id}))); } catch (e) { toast(e?.code === 'quota_exceeded' ? 'Storage is full.' : t('err')); }
  },
  async del(c, id) {
-  if (this.sb) { const {error} = await this.sb.from('app_docs').delete().eq('user_id', this.uid).eq('coll', c).eq('id', String(id)); if (error) toast(t('err')); return; }
+  if (this.sb) { saveSnap(); return this.send({t:'app_docs', k:'del', row:{coll:c, id:String(id)}}); }
   if (!this.db) { const m = this.lget('c:' + c, {}); delete m[id]; return this.lset('c:' + c, m); }
   try { await this.root.collection(c).doc(id).delete(); } catch { toast(t('err')); }
  }
 };
-const saveMain = () => store.setMain({profile:S.profile, plan:S.plan, coach:S.coach.slice(-30), lang:S.lang, meal:S.meal || null});
+const saveMain = () => { saveSnap(); return store.setMain({profile:S.profile, plan:S.plan, coach:S.coach.slice(-30), lang:S.lang, meal:S.meal || null, meas:S.meas || []}); };
+// Copy of everything on this phone, so the app opens and works offline.
+let snapT = 0;
+function saveSnap() { if (!store.sb) return; clearTimeout(snapT); snapT = setTimeout(() => store.lset('snap:' + store.uid, {main:{profile:S.profile, plan:S.plan, coach:S.coach.slice(-30), lang:S.lang, meal:S.meal || null, meas:S.meas || []}, workouts:S.workouts, inbody:S.inbody, food:Object.values(S.food)}), 400); }
+addEventListener('online', () => store.flush());
 const saveActive = () => store.lset('active', S.active);
 
 /* ================= PLAN LOGIC ================= */
@@ -493,14 +525,34 @@ function lastFor(exId) {
  for (const w of S.workouts) { const e = w.entries.find(e => e.ex === exId && e.sets.length); if (e) return e; }
  return null;
 }
-function suggest(exId, sc) {
- const l = lastFor(exId); if (!l) return S.profile?.startKg?.[exId] ?? null;
- const top = Math.max(...l.sets.map(s => s.kg || 0));
- if (!top) return null;
- const allHit = l.sets.every(s => (s.reps || 0) >= sc.hi);
- const p = EX[exId].p, inc = ['squat','hinge','deadlift','glutes'].includes(p) ? 5 : 2.5;
- return allHit ? top + inc : top;
+// Lighter (deload) week: every 7th week of the plan.
+function planWeek() { return S.plan?.created ? Math.floor((Date.now() - S.plan.created) / (7 * 864e5)) + 1 : 1; }
+const isDeload = () => planWeek() % 7 === 0;
+const rnd = (kg, step = 2.5) => Math.max(0, Math.round(kg / step) * step);
+// Next target: double progression. All sets at the top of the rep range -> add weight.
+// Missed the bottom of the range two sessions in a row -> drop about 5%. Otherwise keep the weight and add a rep.
+function target(exId, sc) {
+ const hist = []; for (const w of S.workouts) { const e = w.entries.find(e => e.ex === exId && e.sets.length); if (e) { hist.push(e); if (hist.length === 2) break; } }
+ const l = hist[0];
+ let kg = null, reps = sc.lo, dir = '';
+ if (!l) kg = S.profile?.startKg?.[exId] ?? null;
+ else {
+  const top = Math.max(...l.sets.map(s => s.kg || 0));
+  const atTop = l.sets.filter(s => (s.kg || 0) === top), best = Math.max(...atTop.map(s => s.reps || 0));
+  const p = EX[exId]?.p, inc = ['squat','hinge','deadlift','glutes'].includes(p) ? 5 : 2.5;
+  const missed = e => e && e.sets.filter(s => (s.reps || 0) < sc.lo).length >= Math.ceil(e.sets.length / 2);
+  if (!top) kg = null;
+  else if (l.sets.every(s => (s.reps || 0) >= sc.hi)) { kg = top + inc; reps = sc.lo; dir = 'up'; }
+  else if (missed(l) && missed(hist[1])) { kg = rnd(top * 0.95); reps = sc.lo; dir = 'down'; }
+  else { kg = top; reps = Math.min(sc.hi, Math.max(sc.lo, best + 1)); }
+ }
+ if (kg != null && isDeload()) { kg = rnd(kg * 0.9); dir = ''; }
+ return {kg, reps, dir};
 }
+function suggest(exId, sc) { return target(exId, sc).kg; }
+const tgtTxt = tg => tg.kg != null ? `${tg.kg} kg × ${tg.reps}${tg.dir ? ' (' + t(tg.dir === 'up' ? 'tUp' : 'tDown') + ')' : ''}` : `× ${tg.reps}`;
+// Best estimated 1-rep max and heaviest weight before now, for PR checks.
+function bestBefore(exId) { let e = 0, kg = 0; for (const w of S.workouts) for (const x of w.entries) if (x.ex === exId) for (const st of x.sets) { e = Math.max(e, e1rm(st.kg || 0, st.reps || 0)); kg = Math.max(kg, st.kg || 0); } return {e, kg}; }
 const lastTxt = e => e ? e.sets.map(s => (s.kg ? s.kg + '×' : '') + s.reps).join(', ') : '';
 
 /* ================= NUTRITION ================= */
@@ -664,7 +716,7 @@ function vTrain() {
  if (S.active) return vSession();
  const pl = S.plan, di = S.pickDay ?? pl.next % pl.days, day = pl.dayList[di];
  const mins = day.slots.reduce((a, s) => { const sc = scheme(s.p, pl.level, pl.goal); return a + sc.sets * (sc.rest + 45); }, 0) / 60;
- return `${ibDueBanner()}
+ return `${ibDueBanner()}${isDeload() ? `<div class="banner"><b>${t('deloadT')}</b><br>${t('deloadP', planWeek())}</div>` : ''}
  <div class="card hero">
   <div class="mute small">${S.pickDay == null ? t('next') : ''} ${t('dayOf', di + 1, pl.days)}</div>
   <h1>${esc(dayName(day))}</h1>
@@ -697,7 +749,7 @@ function exRow(s, i, pl) {
  const ex = slotEx(s), sc = scheme(s.p, pl.level, pl.goal), l = lastFor(ex), sg = suggest(ex, sc);
  return `<div class="ex">${exPic(ex, i + 1)}<div class="t"><b>${esc(exName(ex))}</b>${s.f ? ` <span class="chip acc">${t('focusTag')}</span>` : ''}
   <span class="small mute">${sc.sets} ${t('sets')} × ${sc.lo}-${sc.hi}${sc.time ? ' ' + t('secs') : ''} · ${t('restS', sc.rest)}</span>
-  ${l ? `<div class="hint">${t('last')}: ${esc(lastTxt(l))}${sg ? ` · <b>${t('tryKg', sg)}</b>` : ''}</div>` : ''}</div>
+  ${l || sg != null ? `<div class="hint">${l ? `${t('last')}: ${esc(lastTxt(l))} · ` : ''}<b>${t('target', tgtTxt(target(ex, sc)))}</b></div>` : ''}</div>
   ${videoBtn(ex)}</div>${altStrip(s.p, s.v, `data-d="${pl.dayList.indexOf(pl.dayList.find(d => d.slots.includes(s)))}" data-s="${i}"`)}`;
 }
 function planRow(s, i, pl) {
@@ -710,7 +762,7 @@ function altStrip(p, cur, ctx) {
 }
 function wRow(w) {
  const vol = Math.round(w.vol || 0);
- return `<div class="it"><div class="grow"><b>${esc(w.dayName || '')}</b><div class="small mute">${fmtDate(w.date)} · ${w.entries.length} ${t('exercises', '').trim()} · ${vol.toLocaleString()} kg · ${Math.round((w.dur || 0) / 60)} ${t('min')}</div></div><button class="btn sm ghost danger" data-a="delW" data-v="${esc(w.id)}">${t('del')}</button></div>`;
+ return `<div class="it"><div class="grow"><b>${esc(w.dayName || '')}</b>${w.prs ? ` <span class="chip acc">🏆 ${w.prs}</span>` : ''}<div class="small mute">${fmtDate(w.date)} · ${w.entries.length} ${t('exercises', '').trim()} · ${vol.toLocaleString()} kg · ${Math.round((w.dur || 0) / 60)} ${t('min')}</div></div><button class="btn sm ghost danger" data-a="delW" data-v="${esc(w.id)}">${t('del')}</button></div>`;
 }
 const elapsedMs = a => (a.pausedAt || Date.now()) - a.start - (a.pausedMs || 0);
 function vSession() {
@@ -723,12 +775,12 @@ function vSession() {
  ${a.entries.map((e, ei) => {
   const sc = scheme(e.p, pl.level, pl.goal), l = lastFor(e.ex), sg = suggest(e.ex, sc);
   return `<div class="card"><div class="row">${exPic(e.ex)}<div class="grow"><h3>${esc(exName(e.ex))}</h3><div>${exTags(e.ex)}</div></div>${videoBtn(e.ex)}</div>${altStrip(e.p, e.v, `data-e="${ei}"`)}
-   <div class="hint" style="margin-top:6px">${sc.sets} × ${sc.lo}-${sc.hi}${sc.time ? ' ' + t('secs') : ''} · ${t('restS', sc.rest)}${l ? ` · ${t('last')}: ${esc(lastTxt(l))}` : ''}${sg ? ` · <b>${t('tryKg', sg)}</b>` : ''}</div>
+   <div class="hint" style="margin-top:6px">${sc.sets} × ${sc.lo}-${sc.hi}${sc.time ? ' ' + t('secs') : ''} · ${t('restS', sc.rest)}${l ? ` · ${t('last')}: ${esc(lastTxt(l))}` : ''} · <b>${t('target', tgtTxt(target(e.ex, sc)))}</b></div>
    <table class="sets"><thead><tr><th>${t('set')}</th><th>${t('kg')}</th><th>${sc.time ? t('secs') : t('reps')}</th><th></th></tr></thead><tbody>
    ${e.sets.map((s, si) => `<tr class="${s.done ? 'done' : ''}"><td>${si + 1}</td>
     <td><input id="kg_${ei}_${si}" type="number" inputmode="decimal" step="0.5" data-in="kg" data-e="${ei}" data-s="${si}" value="${s.kg ?? ''}" placeholder="${(si && e.sets[si - 1].kg != null ? e.sets[si - 1].kg : null) ?? sg ?? (l?.sets[si]?.kg ?? '')}" aria-label="${t('kg')} ${si + 1}"></td>
-    <td><input id="rp_${ei}_${si}" type="number" inputmode="numeric" data-in="reps" data-e="${ei}" data-s="${si}" value="${s.reps ?? ''}" placeholder="${sc.hi}" aria-label="${t('reps')} ${si + 1}"></td>
-    <td><button class="tick" data-a="doneSet" data-e="${ei}" data-s="${si}" aria-label="Done" aria-pressed="${!!s.done}">${svgI('check', 20)}</button></td></tr>`).join('')}
+    <td><input id="rp_${ei}_${si}" type="number" inputmode="numeric" data-in="reps" data-e="${ei}" data-s="${si}" value="${s.reps ?? ''}" placeholder="${target(e.ex, sc).reps}" aria-label="${t('reps')} ${si + 1}"></td>
+    <td>${s.pr ? '<span title="PR" aria-label="PR">🏆</span>' : ''}<button class="tick" data-a="doneSet" data-e="${ei}" data-s="${si}" aria-label="Done" aria-pressed="${!!s.done}">${svgI('check', 20)}</button></td></tr>`).join('')}
    </tbody></table>
    <div class="row" style="margin-top:8px"><button class="btn sm" data-a="addSet" data-e="${ei}">+ ${t('addSet')}</button>${e.sets.length > 1 ? `<button class="btn sm ghost" data-a="remSet" data-e="${ei}">− ${t('remSet')}</button>` : ''}</div></div>`;
  }).join('')}
@@ -805,6 +857,7 @@ function vProgress() {
  const bw = S.inbody.slice().reverse().filter(r => r.w).map(r => [r.date, r.w]);
  return `<h1>${t('progress')}</h1>
  <div class="grid3"><div class="stat"><span>${t('totalW')}</span><b>${ws.length}</b></div><div class="stat"><span>${t('thisWeek')}</span><b>${thisWeek}${S.plan ? '/' + S.plan.days : ''}</b></div><div class="stat"><span>${t('volume')}</span><b>${Math.round(vol / 1000 * 10) / 10}t</b></div></div>
+ <h2>${t('calendar')}</h2>${vCalendar()}
  <h2>${t('muscleTitle')}</h2>
  <div class="card bars"><p class="small mute" style="margin-top:0">${t('muscleNote')}</p>
  <div class="b" style="grid-template-columns:84px minmax(0,1fr) 92px"><span></span><span class="small mute">0 · 10 · 20+</span><span class="small mute">${t('thisWeek')} / ${t('avg4')}</span></div>
@@ -818,6 +871,28 @@ function vProgress() {
  ${bw.length > 1 ? `<h2>${t('bodyW')}</h2><div class="card"><svg class="chart" data-c='${esc(JSON.stringify(bw))}' role="img" aria-label="${t('bodyW')}"></svg></div>` : ''}
  <h2>${t('history')}</h2><div class="card list">${ws.slice(0, 30).map(wRow).join('')}</div>`;
 }
+function weekStreak() {
+ const need = Math.min(S.plan?.days || 3, 7), cnt = {};
+ S.workouts.forEach(w => { const k = weekStart(w.date); cnt[k] = (cnt[k] || 0) + 1; });
+ let wk = weekStart(ymd()), n = 0;
+ if ((cnt[wk] || 0) >= need) n++;
+ for (wk = addDays(wk, -7); (cnt[wk] || 0) >= need; wk = addDays(wk, -7)) n++;
+ return {n, need};
+}
+function vCalendar() {
+ const base = S.calM || ymd().slice(0, 7), [y, m] = base.split('-').map(Number);
+ const first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate(), off = (first.getDay() + 1) % 7;
+ const by = {}; S.workouts.forEach(w => { if (w.date.startsWith(base)) (by[w.date] = by[w.date] || []).push(w); });
+ const names = S.lang === 'ar' ? ['س','ح','ن','ث','ر','خ','ج'] : ['Sa','Su','Mo','Tu','We','Th','Fr'];
+ const cells = []; for (let i = 0; i < off; i++) cells.push('<span></span>');
+ for (let d = 1; d <= days; d++) { const ds = base + '-' + z(d), ws = by[ds]; cells.push(`<span class="cd ${ws ? 'on' : ''} ${ds === ymd() ? 'td' : ''}" title="${ws ? esc(ws.map(w => w.dayName).join(', ')) : ''}">${d}${ws?.some(w => w.prs) ? '<i>🏆</i>' : ''}</span>`); }
+ const st = weekStreak(), mn = Object.values(by).flat().length;
+ return `<div class="card"><div class="row between"><button class="btn sm" data-a="calNav" data-v="-1" aria-label="Previous month">‹</button><b>${first.toLocaleDateString(S.lang === 'ar' ? 'ar-EG' : 'en-GB', {month:'long', year:'numeric'})}</b><button class="btn sm" data-a="calNav" data-v="1" aria-label="Next month" ${base >= ymd().slice(0, 7) ? 'disabled' : ''}>›</button></div>
+ <div class="cal">${names.map(n => `<span class="small mute">${n}</span>`).join('')}${cells.join('')}</div>
+ <div class="row between" style="margin-top:10px"><span class="small mute">${t('monthN', mn)}</span><span><b style="font-size:20px">🔥 ${st.n}</b> <span class="small mute">${t('streak')}</span></span></div>
+ <p class="small mute" style="margin:4px 0 0">${t('streakNote', st.need)}</p></div>`;
+}
+A.calNav = b => { const [y, m] = (S.calM || ymd().slice(0, 7)).split('-').map(Number); const d = new Date(y, m - 1 + +b.dataset.v, 1); S.calM = d.getFullYear() + '-' + z(d.getMonth() + 1); render(); };
 function muscleSets(from, to) {
  const o = {};
  S.workouts.filter(w => w.date >= from && w.date < to).forEach(w => w.entries.forEach(e => { const m = P[EX[e.ex]?.p]?.m; if (m) o[m] = (o[m] || 0) + e.sets.length; }));
@@ -1042,9 +1117,29 @@ A.settings = () => openSheet(`<div class="row between"><h3>${t('settings')}</h3>
  <div class="field"><span>${t('theme')}</span>${radio('skin', S.skin, skinOpts())}</div>
  <div class="field"><span>${t('logo')}</span>${radio('logo', S.logo, Object.keys(LOGOS).map(k => [k, `<span style="display:inline-flex;align-items:center;gap:6px">${logoSvg(k, 30)}${k}</span>`]))}</div>
  ${S.plan ? `<button class="btn" data-a="editPlan">${t('editPlan')}</button>` : ''}
+ <div class="card" style="margin-top:12px"><h3 style="margin-top:0">${t('backup')}</h3><p class="small mute">${t('backupNote')}</p>
+  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-a="backupDl">${t('backupDl')}</button><label class="btn" style="display:inline-flex;align-items:center">${t('backupUp')}<input type="file" accept="application/json,.json" id="backupFile" hidden></label></div></div>
  ${SB && ACC.user ? `<div class="card" style="margin-top:12px"><p class="small mute" style="margin-top:0">${t('signedAs', esc(ACC.user.email))}</p>
   ${ACC.prof?.is_admin ? `<button class="btn" data-a="users">${t('users')}${S.pendingN ? ` · ${t('usersWaiting', S.pendingN)}` : ''}</button> ` : ''}<button class="btn ghost" data-a="signOut">${t('signOut')}</button></div>` : ''}
  <p class="small mute">${SB && ACC.user ? t('sbMode') : S.mode === 'cloud' ? t('cloudMode') : t('localMode')}</p>`);
+A.backupDl = () => {
+ const data = {app:'shebo-workout', v:1, at:new Date().toISOString(), main:{profile:S.profile, plan:S.plan, coach:S.coach, lang:S.lang, meal:S.meal, meas:S.meas || []}, workouts:S.workouts, inbody:S.inbody, food:Object.values(S.food)};
+ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
+ a.download = 'shebo-backup-' + ymd() + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+};
+async function restoreBackup(file) {
+ let d; try { d = JSON.parse(await file.text()); } catch { d = null; }
+ if (d?.app !== 'shebo-workout' || !d.main) { toast(t('badFile')); return; }
+ if (!confirm(t('restoreQ'))) return;
+ const m = d.main; S.profile = m.profile || S.profile; S.plan = m.plan || S.plan; S.coach = m.coach || S.coach; S.meal = m.meal ?? S.meal; S.meas = m.meas || S.meas || [];
+ await saveMain();
+ for (const w of d.workouts || []) { if (!w?.id || S.workouts.some(x => x.id === w.id)) continue; S.workouts.push(w); await store.put('workouts', w.id, w); }
+ S.workouts.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+ for (const r of d.inbody || []) { if (!r?.id) continue; if (!S.inbody.some(x => x.id === r.id)) S.inbody.push(r); await store.put('inbody', r.id, r); }
+ S.inbody.sort((a, b) => b.date.localeCompare(a.date));
+ for (const f of d.food || []) { if (!f?.date) continue; S.food[f.date] = f; await store.put('food', f.date, f); }
+ closeSheet(); toast(t('restored')); render();
+}
 A.mpLog = async b => {
  const o = mOpts(S.meal.meals[+b.dataset.m])[+b.dataset.v], date = ymd(), d = S.food[date] || (S.food[date] = {date, items:[]});
  const m = +b.dataset.m, had = d.items.some(i => i.mp === m);
@@ -1078,7 +1173,7 @@ A.editPlan = () => { S.draft = null; S.tab = 'setup'; render(); scrollTo(0, 0); 
 A.pickDay = b => { S.pickDay = +b.dataset.v; render(); };
 A.startW = b => {
  const di = +b.dataset.v, pl = S.plan, day = pl.dayList[di];
- S.active = {di, start:Date.now(), entries: day.slots.map(s => { const sc = scheme(s.p, pl.level, pl.goal); return {p:s.p, v:s.v, ex:slotEx(s), sets:Array.from({length:sc.sets}, () => ({kg:null, reps:null, done:false}))}; })};
+ S.active = {di, start:Date.now(), entries: day.slots.map(s => { const sc = scheme(s.p, pl.level, pl.goal); return {p:s.p, v:s.v, ex:slotEx(s), sets:Array.from({length:Math.max(1, sc.sets - (isDeload() ? 1 : 0))}, () => ({kg:null, reps:null, done:false}))}; })};
  S.tab = 'train'; saveActive(); render(); scrollTo(0, 0); snap();
 };
 A.doneSet = b => {
@@ -1089,17 +1184,21 @@ A.doneSet = b => {
   if (s.kg == null && kgIn?.placeholder) s.kg = num(kgIn.placeholder);
   if (s.reps == null && rpIn?.placeholder) s.reps = num(rpIn.placeholder);
   s.done = true; startTimer(sc.rest);
- } else s.done = false;
+  const bb = bestBefore(e.ex), done = e.sets.filter(x => x !== s && x.done);
+  const prevE = Math.max(bb.e, ...done.map(x => e1rm(x.kg || 0, x.reps || 0))), prevKg = Math.max(bb.kg, ...done.map(x => x.kg || 0));
+  if ((bb.e || bb.kg) && s.kg && s.reps && (e1rm(s.kg, s.reps) > prevE + 0.01 || s.kg > prevKg)) { s.pr = true; toast('🏆 ' + t('newPr', exName(e.ex), s.kg, s.reps)); try { navigator.vibrate?.([80, 60, 80, 60, 160]); } catch {} }
+ } else { s.done = false; s.pr = false; }
  saveActive(); render();
 };
 A.addSet = b => { const e = S.active.entries[+b.dataset.e]; const l = e.sets[e.sets.length - 1]; e.sets.push({kg:l?.kg ?? null, reps:null, done:false}); saveActive(); render(); };
 A.remSet = b => { const e = S.active.entries[+b.dataset.e]; if (e.sets.length > 1) e.sets.pop(); saveActive(); render(); };
 A.finishW = async () => {
  const a = S.active, pl = S.plan;
- const entries = a.entries.map(e => ({ex:e.ex, p:e.p, sets:e.sets.filter(s => s.done || (s.reps && s.kg != null)).map(s => ({kg:s.kg || 0, reps:s.reps || 0}))})).filter(e => e.sets.length);
+ const entries = a.entries.map(e => ({ex:e.ex, p:e.p, sets:e.sets.filter(s => s.done || (s.reps && s.kg != null)).map(s => ({kg:s.kg || 0, reps:s.reps || 0, ...(s.pr ? {pr:1} : {})}))})).filter(e => e.sets.length);
  const w = {id:uid(), date:ymd(), ts:Date.now(), di:a.di, dayName:dayName(pl.dayList[a.di]), dur:Math.round(elapsedMs(a) / 1000), entries, vol:entries.reduce((x, e) => x + e.sets.reduce((y, s) => y + s.kg * s.reps, 0), 0)};
  stopTimer();
- if (entries.length) { S.workouts.unshift(w); await store.put('workouts', w.id, w); pl.next = (a.di + 1) % pl.days; saveMain(); toast(t('saved')); }
+ const prs = entries.reduce((n, e) => n + e.sets.filter(x => x.pr).length, 0); if (prs) w.prs = prs;
+ if (entries.length) { S.workouts.unshift(w); await store.put('workouts', w.id, w); pl.next = (a.di + 1) % pl.days; saveMain(); toast(t('saved') + (prs ? ' · 🏆 ' + t('prs', prs) : '')); }
  S.active = null; S.pickDay = null; saveActive(); render(); scrollTo(0, 0); snap();
 };
 A.pauseW = () => {
@@ -1224,6 +1323,7 @@ document.addEventListener('change', async e => {
  if (f === 'mpQty') { S.mpQty = +el.value; return; }
  if (el.id === 'ibPhoto' && el.files?.[0]) return readIbPhoto(el.files[0]);
  if (el.id === 'mpPhoto' && el.files?.[0]) return mpPhoto(el.files[0]);
+ if (el.id === 'backupFile' && el.files?.[0]) return restoreBackup(el.files[0]);
  if (el.dataset.focus) { const fd = S.focusDraft || (S.focusDraft = []); const m = el.dataset.focus; if (el.checked) { if (!fd.includes(m)) fd.push(m); } else fd.splice(fd.indexOf(m), 1); return; }
  if (!f) return;
  const inSheet = !!el.closest('#sheet');
@@ -1300,8 +1400,9 @@ async function authGate() {
  const {data:{session}} = await SB.auth.getSession();
  ACC.user = session?.user || null;
  if (!ACC.user || ACC.recovery) { S.gate = 'auth'; return false; }
- const {data:p, error} = await SB.from('profiles').select('*').eq('id', ACC.user.id).maybeSingle();
- if (error) throw error;
+ let {data:p, error} = await SB.from('profiles').select('*').eq('id', ACC.user.id).maybeSingle();
+ if (error) { p = store.lget('prof:' + ACC.user.id, null); if (!p) throw error; }
+ else store.lset('prof:' + ACC.user.id, p);
  ACC.prof = p;
  if (!p?.approved) { S.gate = 'pending'; return false; }
  S.gate = null; return true;
@@ -1398,14 +1499,17 @@ async function boot(hot) {
  }
  await store.init();
  try {
-  const [main, ws, ib, fd] = await Promise.all([store.getMain(), store.list('workouts'), store.list('inbody'), store.list('food')]);
-  S.profile = main.profile || null; S.plan = main.plan || null; S.coach = main.coach || []; S.meal = main.meal || null;
+  let main, ws, ib, fd;
+  try { await store.flush(); [main, ws, ib, fd] = await Promise.all([store.getMain(), store.list('workouts'), store.list('inbody'), store.list('food')]); }
+  catch (err) { const sn = store.sb && store.lget('snap:' + store.uid, null); if (!sn) throw err; S.offline = true; main = sn.main; ws = sn.workouts; ib = sn.inbody; fd = sn.food; toast(t('offline')); }
+  S.profile = main.profile || null; S.plan = main.plan || null; S.coach = main.coach || []; S.meal = main.meal || null; S.meas = main.meas || [];
   if (S.profile?.skin && !store.lget('skin', null)) S.skin = S.profile.skin;
   if (S.profile?.logo && !store.lget('logo', null)) S.logo = S.profile.logo;
   if (main.lang && !store.lget('lang', null)) S.lang = main.lang;
   S.workouts = ws.sort((a, b) => (b.ts || 0) - (a.ts || 0));
   S.inbody = ib.sort((a, b) => b.date.localeCompare(a.date));
   fd.forEach(d => S.food[d.date || d.id] = d);
+  if (!S.offline) saveSnap();
  } catch (e) { toast(t('err')); }
  S.active = store.lget('active', null);
  if (S.active && (!S.plan || !S.plan.dayList[S.active.di])) S.active = null;
@@ -1420,6 +1524,7 @@ async function boot(hot) {
  }
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(d => boot(d)) : boot(window.claude?.hot?.data ?? {});
+if ('serviceWorker' in navigator && !IN_ART && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 addEventListener('claude:export', e => e.detail?.setRows?.('#app', S.workouts.map(w => ({Date:w.date, Day:w.dayName, Exercises:w.entries.map(x => EX[x.ex]?.en + ' ' + lastTxt(x)).join('; '), 'Volume (kg)':Math.round(w.vol)}))));
 }
 </script>
