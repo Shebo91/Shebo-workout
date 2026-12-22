@@ -161,6 +161,10 @@ ul.an li{margin:4px 0}
 .cal .cd.on{background:var(--acc);color:#fff;font-weight:800}
 .cal .cd.td{outline:2px solid var(--hi);outline-offset:-2px}
 .cal .cd i{position:absolute;top:-6px;inset-inline-end:-2px;font-style:normal;font-size:11px}
+.recmap{display:flex;justify-content:center;gap:18px}.recmap figure{margin:0;text-align:center}.recmap svg{width:120px;height:auto;display:block}
+.ph{margin:0}.ph button{padding:0;border:0;background:none;display:block;width:100%}.ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.phs2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+@media print{body.printing>*:not(#modal){display:none!important}body.printing #modal{position:static;background:none}body.printing .sheet{box-shadow:none;max-height:none;overflow:visible}body.printing .noprint,body.printing [data-a=closeSheet],body.printing [data-a=report]{display:none!important}}
 .authbox{max-width:440px;margin:18px auto 0}
 .hbtn.dot{box-shadow:0 0 0 3px var(--hi)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -348,10 +352,22 @@ Object.assign(T.ar, {theme:'ألوان التطبيق', skin_steel:'رمادي +
  mpImport:'ضيف نظام من كوتش تاني', mpImportNote:'الصق نص النظام، أو ارفع صورة أو سكرين شوت ليه. الذكاء الاصطناعي هيحافظ على أكل وكميات الكوتش ويضيف القيم الغذائية.', mpPaste:'الصق النظام هنا', mpPhoto:'ارفع صورة', mpMake:'اعمل النظام', mpImp:'ضيف النظام', mpBusy:'بجهز النظام…', mpLog:'سجّل الوجبة دي', mpFrom:'من الكوتش بتاعك', mpByAi:'معمول بـ Shebo AI',
  mpNone:'لسه مفيش نظام أكل. اعمل واحد بالذكاء الاصطناعي أو ضيف نظام الكوتش بتاعك من تحت.', mpDel:'شيل النظام', mpLogged:'اتضاف للنهارده', exPerDay:'{0} تمارين'});
 
-Object.assign(T.en, {newPr:'New PR! {0}: {1} kg × {2}', prs:'{0} new PR(s)', deloadT:'Lighter week', deloadP:'Week {0} of your plan is a recovery week: about 10% less weight and one set less. Next week you go back up.', target:'Target {0}', tUp:'add weight', tDown:'a bit lighter', calendar:'Calendar', streak:'Week streak', streakNote:'Weeks in a row hitting {0} workouts', monthN:'{0} workouts this month', backup:'Backup', backupDl:'Download backup file', backupUp:'Restore from backup', backupNote:'Saves all your workouts, plan, InBody, food and meal plan to a file on your phone.', restoreQ:'Restore this backup? It adds its workouts, InBody and food, and replaces your plan and settings.', restored:'Backup restored.', badFile:'That is not a Shebo backup file.', offline:'Offline: changes are saved and will sync when you\'re back online.', synced:'Back online. Changes synced.',
+Object.assign(T.en, {dateL:'Date', recT:'Muscle recovery', recNote:'Based on your sets in the last 3 days. Train green muscles hard; give red ones a rest.', recOk:'Ready', recMid:'Recovering', recLow:'Tired', front:'Front', rear:'Back', recTired:'Still recovering: {0}',
+ healthT:'Apple Health', healthNote:'Send steps and weight from the Health app with a free iPhone Shortcut.', healthHow:'How to set it up',
+ healthSteps:'<ol><li>Open the <b>Shortcuts</b> app, tap <b>+</b>.</li><li>Add <b>Find Health Samples</b>: Type <b>Steps</b>, Start Date <b>is today</b>.</li><li>Add <b>Calculate Statistics</b>: <b>Sum</b> of the Health Samples.</li><li>Add <b>Find Health Samples</b>: Type <b>Weight</b>, Sort by <b>Start Date</b>, Latest First, Limit <b>1</b>.</li><li>Add <b>URL</b>: <code>{0}?steps=</code> then the <b>Statistics</b> result, then <code>&amp;weight=</code> then the weight <b>Health Samples</b>.</li><li>Add <b>Open URLs</b>. Name it "Shebo Health".</li><li>Optional: in <b>Automation</b>, run it every night at 10 PM.</li></ol><p class="small mute">It opens Shebo in Safari. Sign in there once; the numbers then show in the app too.</p>',
+ healthGot:'Apple Health: {0}', pushT:'Lock Screen rest alerts', pushNote:'Get a notification when rest is over, even with the phone locked. Works when Shebo is added to the Home Screen.', pushOn:'Turn on', pushOff:'Turn off', pushIsOn:'On for this phone', pushNo:'Not set up on the server yet.', pushDenied:'Notifications are blocked. Allow them in iPhone Settings > Shebo Workout.', pushTitle:'Rest is over', pushBody:'Time for your next set: {0}',
+ measT:'Waist and steps', waist:'Waist (cm)', steps:'Steps', stepsAvg:'Average steps, last 7 days', waistCh:'Waist', saveDay:'Save for {0}', photosT:'Progress photos', photosNote:'Private: saved only on this phone, never uploaded. They are not in the backup file.', addPhoto:'Add photo', firstLast:'First vs latest', delPhoto:'Delete photo', noPhotos:'No photos yet. Take one every few weeks in the same spot and light.',
+ repT:'Weekly report', repBtn:'Weekly report', repWeek:'Week of {0}', repThis:'This week', repLast:'Last week', repW:'Workouts', repVol:'Volume', repVs:'{0} vs the week before', repPr:'New PRs', repLow:'Muscles under 10 sets', repFood:'Nutrition (days logged)', repAvg:'avg {0} kcal, protein {1} g (target {2} / {3})', repBody:'Body', repShare:'Share', repPdf:'Save as PDF', repCsv:'Workouts CSV', repNone:'None', repSteps:'Steps avg {0}',
+ newPr:'New PR! {0}: {1} kg × {2}', prs:'{0} new PR(s)', deloadT:'Lighter week', deloadP:'Week {0} of your plan is a recovery week: about 10% less weight and one set less. Next week you go back up.', target:'Target {0}', tUp:'add weight', tDown:'a bit lighter', calendar:'Calendar', streak:'Week streak', streakNote:'Weeks in a row hitting {0} workouts', monthN:'{0} workouts this month', backup:'Backup', backupDl:'Download backup file', backupUp:'Restore from backup', backupNote:'Saves all your workouts, plan, InBody, food and meal plan to a file on your phone.', restoreQ:'Restore this backup? It adds its workouts, InBody and food, and replaces your plan and settings.', restored:'Backup restored.', badFile:'That is not a Shebo backup file.', offline:'Offline: changes are saved and will sync when you\'re back online.', synced:'Back online. Changes synced.',
  mpByMe:'Your own plan', photo:'Photo', picNote:'Start and end position.', prefsT:'Injuries and focus muscles', prefsNone:'Nothing added yet.', modPlan:'Modify', pause:'Pause', resume:'Resume', stop:'Stop', paused:'Paused', stopT:'Stop this workout?', stopP:'You can save the sets you finished, or throw this workout away.', stopSave:'Save what I did and finish', stopDiscard:'Discard this workout', keepGoing:'Keep training', mpCreateT:'Create your meal plan', mpCreateP:'Build it meal by meal: pick foods from the list or add your own with their calories. If a meal has choices, add options. The day total counts only the option you choose.', mpCreate:'Create meal plan', mpEdit:'Edit meal plan', mpDone:'Done', mpTitleL:'Plan name', mealName:'Meal name', mealTime:'Time', optName:'Option name', addFood:'+ Add food', addOpt:'+ Add option', delOpt:'Remove option', delMeal:'Remove meal', addMeal:'+ Add meal', customFood:'Your own food', foodName:'Food name', qty:'Amount', mpNoItems:'No foods yet.', mpAiNeed:'Reading a coach\'s plan from a photo or text needs the AI coach, which is off. Create the plan here instead.', mealN:'Meal {0}', myPlan:'My meal plan', addIt:'Add', searchFood2:'Search foods',
  noPlanT:'No plan yet', noPlanP:'Add your training plan: pick your split, days per week and level, and Shebo builds it for you.', noPlanBtn:'Add my plan', mpReplaced:'Logged. This meal\'s earlier choice was replaced.', signIn:'Sign in', signUp:'Create account', authName:'Your name', email:'Email', password:'Password', pwHint:'At least 8 characters', forgot:'Forgot password?', authBad:'Wrong email or password.', authEmail:'Type your email first, then tap Forgot password.', resetSent:'We sent you an email with a link to set a new password.', checkEmail:'Account created. Open the email we sent you to confirm it, then sign in.', newPw:'New password', savePw:'Save password', authIntro:'Sign in to your Shebo account. New here? Create an account and the admin will approve it.', pendingT:'Waiting for approval', pendingP:'Your account {0} was created. The admin needs to approve it before you can use Shebo Workout. Check again later.', checkAgain:'Check again', signOut:'Sign out', signedAs:'Signed in as {0}', users:'Users', usersWaiting:'{0} waiting', approve:'Approve', block:'Remove access', approved:'Approved', waiting:'Waiting', adminTag:'Admin', you:'You', pendingN:'{0} new account(s) waiting for your approval (Settings > Users).', sbMode:'Saved to your Shebo account.', aiLimit:'You reached today\'s AI limit. Try again tomorrow.', aiRefused:'The coach could not answer that one. Try asking another way.', loading2:'Loading…'});
-Object.assign(T.ar, {newPr:'رقم قياسي جديد! {0}: {1} كجم × {2}', prs:'{0} رقم قياسي جديد', deloadT:'أسبوع خفيف', deloadP:'الأسبوع {0} من برنامجك أسبوع ريكفري: وزن أقل حوالي 10% ومجموعة أقل. الأسبوع الجاي ترجع تزود.', target:'المطلوب {0}', tUp:'زوّد وزن', tDown:'أخف شوية', calendar:'التقويم', streak:'أسابيع متتالية', streakNote:'أسابيع ورا بعض عملت فيها {0} تمرينات', monthN:'{0} تمرين الشهر ده', backup:'نسخة احتياطية', backupDl:'نزّل ملف النسخة الاحتياطية', backupUp:'استرجع من نسخة احتياطية', backupNote:'بيحفظ كل تمريناتك وبرنامجك والإن بادي والأكل والنظام الغذائي في ملف على موبايلك.', restoreQ:'تسترجع النسخة دي؟ هتضيف تمريناتها والإن بادي والأكل، وهتبدل برنامجك وإعداداتك.', restored:'النسخة اترجعت.', badFile:'ده مش ملف نسخة احتياطية من شيبو.', offline:'مفيش نت: التغييرات محفوظة وهتتزامن لما النت يرجع.', synced:'النت رجع. التغييرات اتزامنت.',
+Object.assign(T.ar, {dateL:'التاريخ', recT:'استشفاء العضلات', recNote:'حسب مجموعاتك في آخر 3 أيام. تمرّن جامد على الأخضر، وريّح الأحمر.', recOk:'جاهزة', recMid:'بتتعافى', recLow:'مرهقة', front:'قدام', rear:'ورا', recTired:'لسه بتتعافى: {0}',
+ healthT:'Apple Health', healthNote:'ابعت الخطوات والوزن من تطبيق Health باختصار (Shortcut) مجاني على الآيفون.', healthHow:'إزاي تعمله',
+ healthSteps:'<ol><li>افتح تطبيق <b>Shortcuts</b> واضغط <b>+</b>.</li><li>ضيف <b>Find Health Samples</b>: النوع <b>Steps</b>، تاريخ البداية <b>is today</b>.</li><li>ضيف <b>Calculate Statistics</b>: <b>Sum</b> للعينات.</li><li>ضيف <b>Find Health Samples</b>: النوع <b>Weight</b>، ترتيب <b>Start Date</b> الأحدث أولاً، الحد <b>1</b>.</li><li>ضيف <b>URL</b>: <code>{0}?steps=</code> وبعده نتيجة <b>Statistics</b>، وبعدها <code>&amp;weight=</code> وبعدها عينة الوزن.</li><li>ضيف <b>Open URLs</b>. سمّيه "Shebo Health".</li><li>اختياري: من <b>Automation</b> شغّله كل يوم الساعة 10 بالليل.</li></ol><p class="small mute">هيفتح Shebo في Safari. سجّل دخول هناك مرة واحدة، والأرقام هتظهر في التطبيق كمان.</p>',
+ healthGot:'Apple Health: {0}', pushT:'تنبيه الراحة على شاشة القفل', pushNote:'يجيلك إشعار لما الراحة تخلص حتى والموبايل مقفول. بيشتغل لما Shebo يكون مضاف للشاشة الرئيسية.', pushOn:'شغّل', pushOff:'اقفل', pushIsOn:'شغال على الموبايل ده', pushNo:'لسه مش متجهز على السيرفر.', pushDenied:'الإشعارات مقفولة. اسمح بيها من إعدادات الآيفون > Shebo Workout.', pushTitle:'الراحة خلصت', pushBody:'يلا المجموعة الجاية: {0}',
+ measT:'الوسط والخطوات', waist:'الوسط (سم)', steps:'الخطوات', stepsAvg:'متوسط الخطوات آخر 7 أيام', waistCh:'الوسط', saveDay:'احفظ ليوم {0}', photosT:'صور التقدم', photosNote:'خاصة: محفوظة على الموبايل ده بس ومش بتترفع. مش موجودة في ملف النسخة الاحتياطية.', addPhoto:'ضيف صورة', firstLast:'أول صورة وآخر صورة', delPhoto:'امسح الصورة', noPhotos:'لسه مفيش صور. صوّر نفسك كل كام أسبوع في نفس المكان والإضاءة.',
+ repT:'التقرير الأسبوعي', repBtn:'التقرير الأسبوعي', repWeek:'أسبوع {0}', repThis:'الأسبوع ده', repLast:'الأسبوع اللي فات', repW:'التمرينات', repVol:'الحجم', repVs:'{0} مقارنة بالأسبوع اللي قبله', repPr:'أرقام قياسية جديدة', repLow:'عضلات أقل من 10 مجموعات', repFood:'الأكل (الأيام المسجلة)', repAvg:'متوسط {0} سعر، بروتين {1} جم (المطلوب {2} / {3})', repBody:'الجسم', repShare:'شارك', repPdf:'احفظ PDF', repCsv:'ملف التمرينات CSV', repNone:'مفيش', repSteps:'متوسط الخطوات {0}',
+ newPr:'رقم قياسي جديد! {0}: {1} كجم × {2}', prs:'{0} رقم قياسي جديد', deloadT:'أسبوع خفيف', deloadP:'الأسبوع {0} من برنامجك أسبوع ريكفري: وزن أقل حوالي 10% ومجموعة أقل. الأسبوع الجاي ترجع تزود.', target:'المطلوب {0}', tUp:'زوّد وزن', tDown:'أخف شوية', calendar:'التقويم', streak:'أسابيع متتالية', streakNote:'أسابيع ورا بعض عملت فيها {0} تمرينات', monthN:'{0} تمرين الشهر ده', backup:'نسخة احتياطية', backupDl:'نزّل ملف النسخة الاحتياطية', backupUp:'استرجع من نسخة احتياطية', backupNote:'بيحفظ كل تمريناتك وبرنامجك والإن بادي والأكل والنظام الغذائي في ملف على موبايلك.', restoreQ:'تسترجع النسخة دي؟ هتضيف تمريناتها والإن بادي والأكل، وهتبدل برنامجك وإعداداتك.', restored:'النسخة اترجعت.', badFile:'ده مش ملف نسخة احتياطية من شيبو.', offline:'مفيش نت: التغييرات محفوظة وهتتزامن لما النت يرجع.', synced:'النت رجع. التغييرات اتزامنت.',
  mpByMe:'نظامك الخاص', photo:'صورة', picNote:'وضع البداية والنهاية.', prefsT:'الإصابات والعضلات اللي محتاجة تركيز', prefsNone:'لسه مفيش حاجة متضافة.', modPlan:'تعديل', pause:'إيقاف مؤقت', resume:'كمّل', stop:'إنهاء', paused:'متوقف مؤقتًا', stopT:'تنهي التمرين ده؟', stopP:'ممكن تحفظ المجموعات اللي خلصتها، أو تلغي التمرين ده.', stopSave:'احفظ اللي عملته وأنهي', stopDiscard:'إلغاء التمرين', keepGoing:'كمّل تمرين', mpCreateT:'اعمل نظامك الغذائي', mpCreateP:'اعمله وجبة وجبة: اختار الأكل من القائمة أو ضيف أكلك بسعراته. لو الوجبة فيها اختيارات، ضيف اختيارات. إجمالي اليوم بيحسب الاختيار اللي تختاره بس.', mpCreate:'اعمل النظام', mpEdit:'عدّل النظام', mpDone:'تم', mpTitleL:'اسم النظام', mealName:'اسم الوجبة', mealTime:'المعاد', optName:'اسم الاختيار', addFood:'+ ضيف أكل', addOpt:'+ ضيف اختيار', delOpt:'شيل الاختيار', delMeal:'شيل الوجبة', addMeal:'+ ضيف وجبة', customFood:'أكل من عندك', foodName:'اسم الأكل', qty:'الكمية', mpNoItems:'لسه مفيش أكل.', mpAiNeed:'قراءة نظام المدرب من صورة أو نص محتاجة المدرب الذكي، وهو مقفول. اعمل النظام هنا بدل كده.', mealN:'وجبة {0}', myPlan:'نظامي الغذائي', addIt:'ضيف', searchFood2:'دوّر على أكل',
  noPlanT:'لسه مفيش برنامج', noPlanP:'ضيف برنامج التمرين بتاعك: اختار التقسيمة وعدد الأيام والمستوى، وشيبو هيعملهولك.', noPlanBtn:'ضيف برنامجي', mpReplaced:'اتسجل. الاختيار اللي قبله للوجبة دي اتشال.', signIn:'تسجيل الدخول', signUp:'حساب جديد', authName:'اسمك', email:'الإيميل', password:'كلمة السر', pwHint:'8 حروف على الأقل', forgot:'نسيت كلمة السر؟', authBad:'الإيميل أو كلمة السر غلط.', authEmail:'اكتب الإيميل الأول وبعدين دوس نسيت كلمة السر.', resetSent:'بعتنالك إيميل فيه لينك تعمل بيه كلمة سر جديدة.', checkEmail:'الحساب اتعمل. افتح الإيميل اللي بعتناه وأكّد الحساب، وبعدين سجّل دخول.', newPw:'كلمة السر الجديدة', savePw:'احفظ كلمة السر', authIntro:'سجّل دخول بحساب شيبو بتاعك. جديد؟ اعمل حساب والأدمن هيوافق عليه.', pendingT:'مستني الموافقة', pendingP:'حسابك {0} اتعمل. الأدمن لازم يوافق عليه قبل ما تستخدم Shebo Workout. جرّب تاني بعدين.', checkAgain:'جرّب تاني', signOut:'تسجيل خروج', signedAs:'داخل باسم {0}', users:'المستخدمين', usersWaiting:'{0} مستنيين', approve:'وافق', block:'اقفل الدخول', approved:'متوافق عليه', waiting:'مستني', adminTag:'أدمن', you:'إنت', pendingN:'فيه {0} حساب جديد مستني موافقتك (الإعدادات > المستخدمين).', sbMode:'محفوظ على حساب شيبو بتاعك.', aiLimit:'وصلت لحد الذكاء الاصطناعي النهارده. جرّب بكرة.', aiRefused:'المدرب مقدرش يرد على ده. جرّب تسأل بطريقة تانية.', loading2:'بيحمّل…'});
 Object.assign(T.en, {video:'Video', altsTitle:'Alternatives · tap Use to switch', focusTag:'Focus', planNote:'Each exercise shows its 3 alternatives with videos. Tap Use to switch; your choice is kept for next time.',
@@ -612,6 +628,7 @@ function render() {
 }
 function after() {
  document.querySelectorAll('svg.chart[data-c]').forEach(drawChart);
+ if (S.tab === 'body') fillPhotos();
  if (S.tab === 'coach') { const m = $('#msgs'); if (m) m.lastElementChild?.scrollIntoView({block:'end'}); }
 }
 
@@ -727,6 +744,7 @@ function vTrain() {
  <div class="card">${day.slots.map((s, i) => exRow(s, i, pl)).join('')}</div>
  ${(() => { const x = dayExtras(day); return x ? xBlock('cool', x.cool) : ''; })()}
  <p><button class="btn" data-a="tab" data-v="library">${svgI('plan', 18)} ${t('library')}</button></p>
+ ${vRecovery()}
  <h2>${t('otherDay')}</h2>
  <div class="scroll">${pl.dayList.map((d, i) => `<button class="daychip ${i === di ? 'cur' : ''}" data-a="pickDay" data-v="${i}">${t('dayOf', i + 1, pl.days)}<small>${esc(dayName(d))} · ${t('exPerDay', d.slots.length)}</small></button>`).join('')}</div>
  <h2>${t('recent')}</h2>
@@ -857,6 +875,7 @@ function vProgress() {
  const bw = S.inbody.slice().reverse().filter(r => r.w).map(r => [r.date, r.w]);
  return `<h1>${t('progress')}</h1>
  <div class="grid3"><div class="stat"><span>${t('totalW')}</span><b>${ws.length}</b></div><div class="stat"><span>${t('thisWeek')}</span><b>${thisWeek}${S.plan ? '/' + S.plan.days : ''}</b></div><div class="stat"><span>${t('volume')}</span><b>${Math.round(vol / 1000 * 10) / 10}t</b></div></div>
+ <button class="btn pri" data-a="report" style="width:100%;margin-bottom:6px">📊 ${t('repBtn')}</button>
  <h2>${t('calendar')}</h2>${vCalendar()}
  <h2>${t('muscleTitle')}</h2>
  <div class="card bars"><p class="small mute" style="margin-top:0">${t('muscleNote')}</p>
@@ -871,6 +890,101 @@ function vProgress() {
  ${bw.length > 1 ? `<h2>${t('bodyW')}</h2><div class="card"><svg class="chart" data-c='${esc(JSON.stringify(bw))}' role="img" aria-label="${t('bodyW')}"></svg></div>` : ''}
  <h2>${t('history')}</h2><div class="card list">${ws.slice(0, 30).map(wRow).join('')}</div>`;
 }
+function recovery() {
+ const now = Date.now(), load = {};
+ S.workouts.filter(w => now - (w.ts || 0) < 72 * 36e5).forEach(w => { const k = Math.max(0, 1 - (now - w.ts) / (72 * 36e5)); w.entries.forEach(e => { const m = P[EX[e.ex]?.p]?.m; if (m) load[m] = (load[m] || 0) + e.sets.length * k; }); });
+ const o = {}; Object.keys(MUS).forEach(m => o[m] = Math.max(0, Math.round(100 - Math.min(100, (load[m] || 0) * 10)))); return o;
+}
+function vRecovery() {
+ const r = recovery(), col = m => r[m] >= 80 ? 'var(--ok)' : r[m] >= 50 ? '#f2a33a' : 'var(--bad)';
+ const T = m => `<title>${esc(L(MUS[m]))} ${r[m]}%</title>`;
+ const sh = (m, el) => el.replace('/>', ` fill="${col(m)}">${T(m)}</${el.match(/<(\w+)/)[1]}>`);
+ const N = 'fill="#c9ced6"';
+ const front = `<circle cx="50" cy="14" r="9" ${N}/><rect x="45" y="22" width="10" height="7" ${N}/>
+  ${sh('shoulders', '<circle cx="30" cy="38" r="8"/>')}${sh('shoulders', '<circle cx="70" cy="38" r="8"/>')}
+  ${sh('chest', '<rect x="36" y="31" width="13.5" height="20" rx="4"/>')}${sh('chest', '<rect x="50.5" y="31" width="13.5" height="20" rx="4"/>')}
+  ${sh('biceps', '<ellipse cx="24" cy="58" rx="5.5" ry="11"/>')}${sh('biceps', '<ellipse cx="76" cy="58" rx="5.5" ry="11"/>')}
+  <ellipse cx="19" cy="84" rx="4.5" ry="12" ${N}/><ellipse cx="81" cy="84" rx="4.5" ry="12" ${N}/>
+  ${sh('abs', '<rect x="39" y="53" width="22" height="38" rx="5"/>')}
+  ${sh('quads', '<ellipse cx="41" cy="120" rx="8.5" ry="23"/>')}${sh('quads', '<ellipse cx="59" cy="120" rx="8.5" ry="23"/>')}
+  ${sh('calves', '<ellipse cx="41" cy="166" rx="5.5" ry="15"/>')}${sh('calves', '<ellipse cx="59" cy="166" rx="5.5" ry="15"/>')}`;
+ const back = `<circle cx="50" cy="14" r="9" ${N}/>
+  ${sh('traps', '<path d="M41 22 L59 22 L67 33 L33 33 Z"/>')}
+  ${sh('shoulders', '<circle cx="30" cy="38" r="8"/>')}${sh('shoulders', '<circle cx="70" cy="38" r="8"/>')}
+  ${sh('back', '<path d="M36 34 L64 34 L62 70 L50 80 L38 70 Z"/>')}
+  ${sh('triceps', '<ellipse cx="24" cy="58" rx="5.5" ry="11"/>')}${sh('triceps', '<ellipse cx="76" cy="58" rx="5.5" ry="11"/>')}
+  <ellipse cx="19" cy="84" rx="4.5" ry="12" ${N}/><ellipse cx="81" cy="84" rx="4.5" ry="12" ${N}/>
+  <rect x="39" y="81" width="22" height="9" rx="3" ${N}/>
+  ${sh('glutes', '<ellipse cx="43" cy="100" rx="8.5" ry="9"/>')}${sh('glutes', '<ellipse cx="57" cy="100" rx="8.5" ry="9"/>')}
+  ${sh('hamstrings', '<ellipse cx="41" cy="127" rx="8" ry="17"/>')}${sh('hamstrings', '<ellipse cx="59" cy="127" rx="8" ry="17"/>')}
+  ${sh('calves', '<ellipse cx="41" cy="166" rx="5.5" ry="15"/>')}${sh('calves', '<ellipse cx="59" cy="166" rx="5.5" ry="15"/>')}`;
+ const tired = Object.keys(MUS).filter(m => r[m] < 80).sort((a, b) => r[a] - r[b]).map(m => `${L(MUS[m])} ${r[m]}%`);
+ const dot = (c, k) => `<span style="display:inline-flex;align-items:center;gap:4px"><i style="width:10px;height:10px;border-radius:50%;background:${c};display:inline-block"></i>${t(k)}</span>`;
+ return `<h2>${t('recT')}</h2><div class="card"><div class="recmap"><figure><svg viewBox="0 0 100 185" role="img" aria-label="${t('recT')} ${t('front')}">${front}</svg><figcaption class="small mute">${t('front')}</figcaption></figure><figure><svg viewBox="0 0 100 185" role="img" aria-label="${t('recT')} ${t('rear')}">${back}</svg><figcaption class="small mute">${t('rear')}</figcaption></figure></div>
+ <div class="row small" style="gap:12px;justify-content:center;flex-wrap:wrap">${dot('var(--ok)', 'recOk')}${dot('#f2a33a', 'recMid')}${dot('var(--bad)', 'recLow')}</div>
+ ${tired.length ? `<p class="small" style="margin-bottom:0">${esc(t('recTired', tired.join(', ')))}</p>` : ''}<p class="small mute" style="margin-bottom:0">${t('recNote')}</p></div>`;
+}
+function healthImport() {
+ const q = new URLSearchParams(location.search); if (!q.has('steps') && !q.has('weight')) return;
+ const st = parseInt(String(q.get('steps') || '').replace(/\D/g, ''), 10), w = num(String(q.get('weight') || '').replace(/[^\d.,]/g, ''));
+ const date = /^\d{4}-\d{2}-\d{2}$/.test(q.get('date') || '') ? q.get('date') : ymd();
+ try { history.replaceState(null, '', location.pathname); } catch {}
+ const got = [];
+ const cur = (S.meas || []).find(m => m.date === date) || {date};
+ if (st > 0 && st < 200000) { cur.steps = st; got.push(st.toLocaleString() + ' ' + t('steps').toLowerCase()); }
+ if (w > 20 && w < 400) { cur.w = r1(w); got.push(r1(w) + ' kg'); }
+ if (!got.length) return;
+ S.meas = (S.meas || []).filter(m => m.date !== date).concat(cur).sort((a, b) => a.date.localeCompare(b.date));
+ saveMain(); setTimeout(() => toast(t('healthGot', got.join(' · '))), 300);
+}
+function weekReport(start) {
+ const end = addDays(start, 7), prev = addDays(start, -7);
+ const ws = S.workouts.filter(w => w.date >= start && w.date < end), pw = S.workouts.filter(w => w.date >= prev && w.date < start);
+ const vol = ws.reduce((a, w) => a + (w.vol || 0), 0), pvol = pw.reduce((a, w) => a + (w.vol || 0), 0);
+ const prs = ws.flatMap(w => w.entries.flatMap(e => e.sets.filter(s => s.pr).map(s => `${exName(e.ex)} ${s.kg}×${s.reps}`)));
+ const ms = muscleSets(start, end), low = Object.keys(MUS).filter(m => (ms[m] || 0) < 10).map(m => `${L(MUS[m])} ${ms[m] || 0}`);
+ const days = Object.values(S.food).filter(d => d.date >= start && d.date < end && d.items?.length), tg = targets();
+ const tot = days.map(foodTotals), avgK = days.length ? Math.round(tot.reduce((a, x) => a + x.kcal, 0) / days.length) : 0, avgP = days.length ? Math.round(tot.reduce((a, x) => a + x.p, 0) / days.length) : 0;
+ const mz = (S.meas || []).filter(m => m.date >= start && m.date < end), st = mz.filter(m => m.steps), stAvg = st.length ? Math.round(st.reduce((a, m) => a + m.steps, 0) / st.length) : 0;
+ const waist = (S.meas || []).filter(m => m.waist && m.date < end), wNow = waist[waist.length - 1], wPrev = waist.filter(m => m.date < start).pop();
+ const ib = S.inbody.find(r => r.date < end);
+ const pct = pvol ? Math.round((vol - pvol) / pvol * 100) : null;
+ return {start, ws, vol, pct, prs, low, days:days.length, avgK, avgP, tg, stAvg, wNow, wPrev, ib};
+}
+function reportText(r) {
+ const L1 = [`Shebo Workout · ${t('repWeek', fmtDate(r.start))}`,
+  `${t('repW')}: ${r.ws.length}${S.plan ? '/' + S.plan.days : ''} (${r.ws.map(w => w.dayName).join(', ') || t('repNone')})`,
+  `${t('repVol')}: ${Math.round(r.vol).toLocaleString()} kg${r.pct != null ? ' · ' + t('repVs', (r.pct > 0 ? '+' : '') + r.pct + '%') : ''}`,
+  `${t('repPr')}: ${r.prs.length ? r.prs.join(', ') : t('repNone')}`,
+  `${t('repLow')}: ${r.low.length ? r.low.join(', ') : t('repNone')}`,
+  `${t('repFood')}: ${r.days ? r.days + ' · ' + t('repAvg', r.avgK, r.avgP, r.tg.kcal, r.tg.p) : t('repNone')}`,
+  `${t('repBody')}: ${[r.ib ? `${r.ib.w ?? '–'} kg, ${r.ib.pbf ?? '–'}% (${fmtDate(r.ib.date)})` : '', r.wNow ? `${t('waistCh')} ${r.wNow.waist} cm${r.wPrev ? ' (' + (r.wNow.waist - r.wPrev.waist > 0 ? '+' : '') + r1(r.wNow.waist - r.wPrev.waist) + ')' : ''}` : '', r.stAvg ? t('repSteps', r.stAvg.toLocaleString()) : ''].filter(Boolean).join(' · ') || t('repNone')}`];
+ return L1.join('\n');
+}
+A.report = b => {
+ const which = b?.dataset?.v || S.repW || 'last'; S.repW = which;
+ const start = which === 'this' ? weekStart(ymd()) : addDays(weekStart(ymd()), -7), r = weekReport(start);
+ const row = (k, v) => `<div class="it" style="align-items:flex-start"><b style="min-width:110px">${k}</b><div class="grow">${v}</div></div>`;
+ openSheet(`<div class="row between"><h3>${t('repT')}</h3><button class="btn sm ghost" data-a="closeSheet" aria-label="Close">✕</button></div>
+ <div class="row" style="gap:6px;margin:8px 0"><button class="btn sm ${which === 'last' ? 'pri' : ''}" data-a="report" data-v="last">${t('repLast')}</button><button class="btn sm ${which === 'this' ? 'pri' : ''}" data-a="report" data-v="this">${t('repThis')}</button></div>
+ <div id="repBox"><p class="mute" style="margin:0 0 6px">${t('repWeek', fmtDate(start))} – ${fmtDate(addDays(start, 6))}</p>
+ <div class="list">${row(t('repW'), `${r.ws.length}${S.plan ? ' / ' + S.plan.days : ''}<div class="small mute">${esc(r.ws.map(w => w.dayName).join(', '))}</div>`)}
+ ${row(t('repVol'), `${Math.round(r.vol).toLocaleString()} kg${r.pct != null ? `<div class="small" style="color:${r.pct >= 0 ? 'var(--ok)' : 'var(--bad)'}">${t('repVs', (r.pct > 0 ? '+' : '') + r.pct + '%')}</div>` : ''}`)}
+ ${row('🏆 ' + t('repPr'), r.prs.length ? esc(r.prs.join(', ')) : `<span class="mute">${t('repNone')}</span>`)}
+ ${row(t('repLow'), r.low.length ? esc(r.low.join(', ')) : `<span class="mute">${t('repNone')}</span>`)}
+ ${row(t('repFood'), r.days ? `${r.days} · ${t('repAvg', r.avgK, r.avgP, r.tg.kcal, r.tg.p)}` : `<span class="mute">${t('repNone')}</span>`)}
+ ${row(t('repBody'), esc(reportText(r).split('\n').pop().split(': ').slice(1).join(': ')))}</div></div>
+ <div class="row noprint" style="gap:6px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" data-a="repShare">${t('repShare')}</button><button class="btn" data-a="repPdf">${t('repPdf')}</button><button class="btn" data-a="repCsv">${t('repCsv')}</button></div>`);
+ S.repData = r;
+};
+A.repShare = async () => { const txt = reportText(S.repData); try { if (navigator.share) await navigator.share({title:t('repT'), text:txt}); else { await navigator.clipboard.writeText(txt); toast('✓'); } } catch {} };
+A.repPdf = () => { document.body.classList.add('printing'); setTimeout(() => { print(); document.body.classList.remove('printing'); }, 50); };
+A.repCsv = () => {
+ const rows = [['date', 'day', 'exercise', 'set', 'kg', 'reps', 'pr']];
+ S.workouts.slice().reverse().forEach(w => w.entries.forEach(e => e.sets.forEach((st, i) => rows.push([w.date, w.dayName || '', EX[e.ex]?.en || e.ex, i + 1, st.kg, st.reps, st.pr ? 1 : '']))));
+ const csv = rows.map(r => r.map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n');
+ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type:'text/csv'})); a.download = 'shebo-workouts-' + ymd() + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+};
 function weekStreak() {
  const need = Math.min(S.plan?.days || 3, 7), cnt = {};
  S.workouts.forEach(w => { const k = weekStart(w.date); cnt[k] = (cnt[k] || 0) + 1; });
@@ -954,8 +1068,67 @@ function vBody() {
  ${S.ai ? `<button class="btn" style="margin-top:8px" data-a="askCoach" data-v="q_ib">${svgI('coach', 18)} ${t('askCoachIb')}</button>` : ''}</div>
  ${ib.length > 1 ? `<h2>${t('smm')}</h2><div class="card"><svg class="chart" data-c='${esc(JSON.stringify(ib.slice().reverse().filter(r => r.smm).map(r => [r.date, r.smm])))}'></svg></div><h2>${t('pbf')}</h2><div class="card"><svg class="chart" data-c='${esc(JSON.stringify(ib.slice().reverse().filter(r => r.pbf).map(r => [r.date, r.pbf])))}'></svg></div>` : ''}
  <h2>${t('history')}</h2><div class="card list">${ib.map(r => `<div class="it"><div class="grow"><b>${fmtDate(r.date)}</b><div class="small mute">${r.w ?? '–'} kg · ${t('smm').split(' (')[0]} ${r.smm ?? '–'} · ${r.pbf ?? '–'}%</div></div><button class="btn sm ghost danger" data-a="delIb" data-v="${esc(r.id)}">${t('del')}</button></div>`).join('')}</div>`
- : `<div class="card empty">${t('noIb')}</div>`}`;
+ : `<div class="card empty">${t('noIb')}</div>`}
+ ${vMeasure()}${vPhotos()}`;
 }
+function vMeasure() {
+ const ms = (S.meas || []).slice().sort((a, b) => a.date.localeCompare(b.date)), date = S.measDate || ymd(), cur = ms.find(m => m.date === date) || {};
+ const wc = ms.filter(m => m.waist).map(m => [m.date, m.waist]);
+ const last7 = []; for (let i = 6; i >= 0; i--) { const d = addDays(ymd(), -i); last7.push([d, ms.find(m => m.date === d)?.steps || 0]); }
+ const withSteps = last7.filter(x => x[1]), avg = withSteps.length ? Math.round(withSteps.reduce((a, x) => a + x[1], 0) / withSteps.length) : 0, mx = Math.max(1, ...last7.map(x => x[1]));
+ return `<h2>${t('measT')}</h2><div class="card">
+  <div class="grid3" style="grid-template-columns:1.2fr 1fr 1fr"><label class="field" style="margin-top:0"><span>${t('dateL')}</span><input type="date" id="ms_date" value="${date}" max="${ymd()}"></label>
+  <label class="field" style="margin-top:0"><span>${t('waist')}</span><input type="number" inputmode="decimal" step="0.5" id="ms_waist" value="${cur.waist ?? ''}"></label>
+  <label class="field" style="margin-top:0"><span>${t('steps')}</span><input type="number" inputmode="numeric" id="ms_steps" value="${cur.steps ?? ''}"></label></div>
+  <button class="btn pri" data-a="measSave">${t('save')}</button>
+  ${(() => { const wt = ms.filter(m => m.w).map(m => [m.date, m.w]); return wt.length > 1 ? `<div class="small mute" style="margin-top:12px">${t('w')} · Apple Health</div><svg class="chart" data-c='${esc(JSON.stringify(wt))}'></svg>` : ''; })()}
+  ${wc.length > 1 ? `<div class="small mute" style="margin-top:12px">${t('waistCh')} (cm)</div><svg class="chart" data-c='${esc(JSON.stringify(wc))}' role="img" aria-label="${t('waistCh')}"></svg>` : ''}
+  <div class="small mute" style="margin-top:12px">${t('stepsAvg')}: <b style="color:var(--ink)">${avg.toLocaleString()}</b></div>
+  <div class="bars" style="margin-top:6px">${last7.map(([d, v]) => `<div class="b"><span class="mute small">${fmtDate(d)}</span><div class="tr"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></div><span class="small">${v ? v.toLocaleString() : '–'}</span></div>`).join('')}</div></div>`;
+}
+A.measSave = () => {
+ const date = $('#ms_date')?.value || ymd(), w = num($('#ms_waist')?.value), st = num($('#ms_steps')?.value);
+ S.measOld = S.meas || []; S.meas = S.measOld.filter(m => m.date !== date);
+ const old = (S.measOld || []).find(m => m.date === date); if (w != null || st != null || old?.w) S.meas.push({date, ...(old?.w ? {w:old.w} : {}), ...(w != null ? {waist:w} : {}), ...(st != null ? {steps:Math.round(st)} : {})});
+ S.meas = S.meas.sort((a, b) => a.date.localeCompare(b.date)).slice(-730); S.measDate = null;
+ saveMain(); toast('✓'); render();
+};
+// Progress photos live only on this phone (IndexedDB).
+const PH = {
+ db: null,
+ open() { return this.db || (this.db = new Promise((res, rej) => { const r = indexedDB.open('shebo-photos', 1); r.onupgradeneeded = () => r.result.createObjectStore('p', {keyPath:'id'}); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); },
+ async tx(mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('p', mode), st = tx.objectStore('p'), r = fn(st); tx.oncomplete = () => res(r?.result); tx.onerror = () => rej(tx.error); }); },
+ all() { return this.tx('readonly', st => st.getAll()); },
+ put(o) { return this.tx('readwrite', st => st.put(o)); },
+ del(id) { return this.tx('readwrite', st => st.delete(id)); }
+};
+const phUrls = {};
+function vPhotos() {
+ return `<h2>${t('photosT')}</h2><div class="card"><p class="small mute" style="margin-top:0">${t('photosNote')}</p>
+  <label class="btn pri" style="display:inline-flex;align-items:center">${t('addPhoto')}<input type="file" accept="image/*" id="phFile" hidden></label>
+  <div id="phGrid" style="margin-top:12px"></div></div>`;
+}
+async function fillPhotos() {
+ const g = $('#phGrid'); if (!g) return;
+ let all = []; try { all = (await PH.all()) || []; } catch { g.innerHTML = ''; return; }
+ all.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+ const url = p => phUrls[p.id] || (phUrls[p.id] = URL.createObjectURL(p.blob));
+ const tile = p => `<figure class="ph"><button data-a="phView" data-v="${p.id}" aria-label="${fmtDate(p.date)}"><img src="${url(p)}" alt=""></button><figcaption class="small mute">${fmtDate(p.date)}</figcaption></figure>`;
+ g.innerHTML = !all.length ? `<p class="small mute">${t('noPhotos')}</p>` :
+  (all.length > 1 ? `<div class="small mute">${t('firstLast')}</div><div class="phs2">${tile(all[0])}${tile(all[all.length - 1])}</div>` : '') +
+  `<div class="phs">${all.slice().reverse().map(tile).join('')}</div>`;
+}
+async function addPhoto(file) {
+ try {
+  const bmp = await createImageBitmap(file), k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+  await PH.put({id:uid(), date:ymd(), blob}); fillPhotos();
+ } catch { toast(t('err')); }
+}
+A.phView = async b => { const all = (await PH.all()) || [], p = all.find(x => x.id === b.dataset.v); if (!p) return;
+ openSheet(`<div class="row between"><h3>${fmtDate(p.date)}</h3><button class="btn sm ghost" data-a="closeSheet" aria-label="Close">✕</button></div><img src="${phUrls[p.id] || URL.createObjectURL(p.blob)}" alt="" style="width:100%;border-radius:12px;margin-top:8px"><p style="text-align:center"><button class="btn ghost danger" data-a="phDel" data-v="${p.id}">${t('delPhoto')}</button></p>`); };
+A.phDel = async b => { await PH.del(b.dataset.v); closeSheet(); fillPhotos(); };
 function ibForm() {
  const f = S.ibDraft || (S.ibDraft = {date:ymd()});
  return `<div class="card"><h3>${t('ibAdd')}</h3>
@@ -1119,6 +1292,8 @@ A.settings = () => openSheet(`<div class="row between"><h3>${t('settings')}</h3>
  ${S.plan ? `<button class="btn" data-a="editPlan">${t('editPlan')}</button>` : ''}
  <div class="card" style="margin-top:12px"><h3 style="margin-top:0">${t('backup')}</h3><p class="small mute">${t('backupNote')}</p>
   <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-a="backupDl">${t('backupDl')}</button><label class="btn" style="display:inline-flex;align-items:center">${t('backupUp')}<input type="file" accept="application/json,.json" id="backupFile" hidden></label></div></div>
+ <div class="card" style="margin-top:12px"><h3 style="margin-top:0">${t('healthT')}</h3><p class="small mute">${t('healthNote')}</p><details><summary class="btn sm">${t('healthHow')}</summary><div class="small" style="margin-top:8px">${t('healthSteps', esc(location.origin + location.pathname))}</div></details></div>
+ ${PUSH.can() ? `<div class="card" style="margin-top:12px"><h3 style="margin-top:0">${t('pushT')}</h3><p class="small mute">${t('pushNote')}</p>${PUSH.on() ? `<p class="small" style="color:var(--ok)">✓ ${t('pushIsOn')}</p><button class="btn" data-a="pushOff">${t('pushOff')}</button>` : `<button class="btn pri" data-a="pushOn">${t('pushOn')}</button>`}</div>` : ''}
  ${SB && ACC.user ? `<div class="card" style="margin-top:12px"><p class="small mute" style="margin-top:0">${t('signedAs', esc(ACC.user.email))}</p>
   ${ACC.prof?.is_admin ? `<button class="btn" data-a="users">${t('users')}${S.pendingN ? ` · ${t('usersWaiting', S.pendingN)}` : ''}</button> ` : ''}<button class="btn ghost" data-a="signOut">${t('signOut')}</button></div>` : ''}
  <p class="small mute">${SB && ACC.user ? t('sbMode') : S.mode === 'cloud' ? t('cloudMode') : t('localMode')}</p>`);
@@ -1244,7 +1419,7 @@ A.useSwap = b => {
  saveMain(); closeSheet(); render();
 };
 A.video = b => { const id = b.dataset.v; openSheet(`<div class="row between"><h3>${esc(exName(id))}</h3><button class="btn sm ghost" data-a="closeSheet" aria-label="Close">✕</button></div><div class="vid" style="margin-top:10px"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(VID[id])}?autoplay=1&playsinline=1&rel=0&loop=1" allow="autoplay; encrypted-media" allowfullscreen title="${esc(exName(id))}"></iframe></div>`); };
-A.tmAdd = b => { if (timer.end) { timer.end += +b.dataset.v * 1000; timer.total += +b.dataset.v * 1000; scheduleBeep(); tick(); } };
+A.tmAdd = b => { if (timer.end) { timer.end += +b.dataset.v * 1000; timer.total += +b.dataset.v * 1000; scheduleBeep(); PUSH.schedule(timer.end); tick(); } };
 A.tmSkip = () => stopTimer();
 A.ibOpen = () => { S.ibForm = true; S.ibDraft = null; render(); };
 A.ibClose = () => { S.ibForm = false; S.ibDraft = null; render(); };
@@ -1324,6 +1499,8 @@ document.addEventListener('change', async e => {
  if (el.id === 'ibPhoto' && el.files?.[0]) return readIbPhoto(el.files[0]);
  if (el.id === 'mpPhoto' && el.files?.[0]) return mpPhoto(el.files[0]);
  if (el.id === 'backupFile' && el.files?.[0]) return restoreBackup(el.files[0]);
+ if (el.id === 'phFile' && el.files?.[0]) { addPhoto(el.files[0]); el.value = ''; return; }
+ if (el.id === 'ms_date') { S.measDate = el.value; render(); return; }
  if (el.dataset.focus) { const fd = S.focusDraft || (S.focusDraft = []); const m = el.dataset.focus; if (el.checked) { if (!fd.includes(m)) fd.push(m); } else fd.splice(fd.indexOf(m), 1); return; }
  if (!f) return;
  const inSheet = !!el.closest('#sheet');
@@ -1351,11 +1528,42 @@ async function readIbPhoto(file) {
 }
 
 /* ================= REST TIMER ================= */
+/* Lock Screen rest alerts: the server sends a push when rest ends (see supabase/push.sql + functions/push). */
+const PUSH = {
+ can: () => !!(SB && ACC.user && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window),
+ on: () => PUSH.can() && localStorage['shebo:push:' + ACC.user.id] === '1' && Notification.permission === 'granted',
+ job: null,
+ key(b64) { const p = '='.repeat((4 - b64.length % 4) % 4), raw = atob((b64 + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(raw, c => c.charCodeAt(0)); },
+ async enable() {
+  const perm = await Notification.requestPermission(); if (perm !== 'granted') { toast(t('pushDenied')); return; }
+  const {data, error} = await SB.functions.invoke('push', {body:{action:'key'}}); if (error || !data?.key) { toast(t('pushNo')); return; }
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (sub && sub.options?.applicationServerKey && btoa(String.fromCharCode(...new Uint8Array(sub.options.applicationServerKey))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') !== data.key) { await sub.unsubscribe(); sub = null; }
+  try { sub = sub || await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:PUSH.key(data.key)}); } catch { toast(t('err')); return; }
+  const r = await SB.from('push_subs').upsert({user_id:ACC.user.id, sub:sub.toJSON(), updated_at:new Date().toISOString()}); if (r.error) { toast(t('pushNo')); return; }
+  localStorage['shebo:push:' + ACC.user.id] = '1'; toast('✓');
+ },
+ async disable() {
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); await sub?.unsubscribe(); } catch {}
+  try { await SB.from('push_subs').delete().eq('user_id', ACC.user.id); } catch {}
+  localStorage.removeItem('shebo:push:' + ACC.user.id);
+ },
+ schedule(endMs) {
+  if (!PUSH.on()) return;
+  const a = S.active, d = a && S.plan?.dayList[a.di], nx = a ? a.entries.find(e => e.sets.some(s => !s.done)) : null;
+  const id = PUSH.job || (PUSH.job = uid());
+  SB.from('push_jobs').upsert({id, user_id:ACC.user.id, fire_at:new Date(endMs).toISOString(), title:t('pushTitle'), body:t('pushBody', nx ? exName(nx.ex) : (d ? dayName(d) : ''))}).then(() => {}, () => {});
+ },
+ cancel() { if (!PUSH.job) return; const id = PUSH.job; PUSH.job = null; if (PUSH.on()) SB.from('push_jobs').delete().eq('id', id).then(() => {}, () => {}); }
+};
+A.pushOn = async () => { try { await PUSH.enable(); } catch { toast(t('pushNo')); } A.settings(); };
+A.pushOff = async () => { await PUSH.disable(); A.settings(); };
 const timer = {end:0, total:0, iv:0, ctx:null, osc:null};
 function startTimer(sec) {
  timer.total = sec * 1000; timer.end = Date.now() + timer.total;
  try { timer.ctx = timer.ctx || new (window.AudioContext || window.webkitAudioContext)(); timer.ctx.resume(); } catch {}
- scheduleBeep();
+ scheduleBeep(); PUSH.schedule(timer.end);
  $('#timer').classList.add('on'); clearInterval(timer.iv); timer.iv = setInterval(tick, 250); tick();
 }
 function scheduleBeep() {
@@ -1372,7 +1580,7 @@ function tick() {
  if (left <= 0) { $('#tmLabel').textContent = t('restDone'); clearInterval(timer.iv); timer.iv = 0; setTimeout(() => { if (!timer.iv) stopTimer(); }, 4000); try { navigator.vibrate?.([200, 100, 200]); } catch {} }
  else $('#tmLabel').textContent = t('rest');
 }
-function stopTimer() { clearInterval(timer.iv); timer.iv = 0; timer.end = 0; try { timer.osc?.forEach(o => o.stop()); } catch {} timer.osc = []; $('#timer').classList.remove('on'); }
+function stopTimer() { if (timer.end > Date.now() + 1500) PUSH.cancel(); else PUSH.job = null; clearInterval(timer.iv); timer.iv = 0; timer.end = 0; try { timer.osc?.forEach(o => o.stop()); } catch {} timer.osc = []; $('#timer').classList.remove('on'); }
 setInterval(() => { const el = $('#elapsed'); if (el && S.active) { const s = Math.floor(elapsedMs(S.active) / 1000); el.textContent = Math.floor(s / 60) + ':' + z(s % 60); } }, 1000);
 
 /* ================= ACCOUNTS (own website) ================= */
@@ -1516,6 +1724,7 @@ async function boot(hot) {
  if (hot?.tab && S.plan) S.tab = hot.tab;
  if (!S.plan) S.tab = 'plan';
  S.loading = false;
+ healthImport();
  if (SB && CFG.ai) { S.ai = makeAi(); S.aiImg = true; }
  render();
  if (SB && ACC.prof?.is_admin) { SB.from('profiles').select('id', {count:'exact', head:true}).eq('approved', false).then(({count}) => { S.pendingN = count || 0; markPending(); if (S.pendingN) toast(t('pendingN', S.pendingN)); }); }
